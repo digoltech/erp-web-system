@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+/* Design tokens taken from project-documentation/ERP-web-UI. Use as bg-primary, text-muted, etc. */
+@theme {
+  --color-primary: #5b4bff;
+  --color-ink: #15131f;
+  --color-body: #3c3a4a;
+  --color-muted: #6b6880;
+  --color-line: #eceaf4;
+  --color-surface: #fafafd;
+  --color-success: #1a7f45;
+  --color-success-soft: #e8f6ee;
+  --color-danger: #b72222;
+  --color-danger-soft: #fdecec;
+  --font-sans: Inter, 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+body {
+  @apply bg-surface text-body antialiased;
+}
