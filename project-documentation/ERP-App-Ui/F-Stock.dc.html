@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modern stock lookup</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.tap{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .2s}
+.tap:active{transform:scale(.95)}
+.seg{transition:background-color .25s,color .25s,box-shadow .25s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}.tap,.seg{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F6FA; font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; color: #15131F; position: relative; overflow: hidden; letter-spacing: -0.01em">
+  <div style="padding: 22px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div class="rise" style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2">Stock</div>
+
+    <div class="rise d1" style="height: 48px; border-radius: 14px; background: rgba(118,118,128,0.12); display: flex; align-items: center; gap: 10px; padding: 0 6px 0 14px; color: #6B6880">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <div style="flex: 1; font-size: 17px; color: #15131F; font-weight: 500">a35</div>
+      <button class="tap" aria-label="Clear search" style="width: 38px; height: 38px; border: 0; background: transparent; color: #8E8E93; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.5 12.1l-1.4 1.4L12 13.4l-2.1 2.1-1.4-1.4 2.1-2.1-2.1-2.1 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1z"/></svg></button>
+    </div>
+
+    <div class="rise d1" role="group" aria-label="Filter" style="height: 40px; border-radius: 12px; background: rgba(118,118,128,0.12); padding: 3px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); box-sizing: border-box">
+      <sc-for list="{{segs}}" as="s" hint-placeholder-count="3">
+        <button class="seg" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="border: 0; border-radius: 9px; font-size: 15px; font-weight: 600; background: {{s.bg}}; color: #15131F; box-shadow: {{s.shadow}}">{{s.label}}</button>
+      </sc-for>
+    </div>
+
+    <div class="rise d2" style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05); overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 14px; padding: 16px 16px 12px">
+        <div style="width: 56px; height: 56px; border-radius: 16px; background: #F1F0F7; color: #3A3A3C; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <div style="flex: 1"><div style="font-size: 18px; font-weight: 700; letter-spacing: -0.02em">Galaxy A35 5G</div><div style="font-size: 14px; color: #6B6880">Samsung · 5 in stock</div></div>
+      </div>
+
+      <div style="height: 1px; background: #F0EFF5; margin-left: 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; height: 62px; box-sizing: border-box">
+        <div style="flex: 1"><div style="font-size: 16px; font-weight: 600">8/128 · Navy</div><div style="font-size: 14px; color: #6B6880">₹30,999</div></div>
+        <span style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #E8F6EE; color: #1A7F45; font-size: 14px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1A7F45"></span>4 left</span>
+      </div>
+      <div style="height: 1px; background: #F0EFF5; margin-left: 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; height: 62px; box-sizing: border-box">
+        <div style="flex: 1"><div style="font-size: 16px; font-weight: 600">8/128 · Lilac</div><div style="font-size: 14px; color: #6B6880">₹30,999</div></div>
+        <span style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #FFF4E5; color: #A35200; font-size: 14px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 50%; background: #A35200"></span>Last 1</span>
+      </div>
+      <div style="height: 1px; background: #F0EFF5; margin-left: 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; height: 62px; box-sizing: border-box">
+        <div style="flex: 1"><div style="font-size: 16px; font-weight: 600; color: #6B6880">8/256 · Navy</div><div style="font-size: 14px; color: #8E8E93">₹33,999</div></div>
+        <span style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #FDECEC; color: #C4291C; font-size: 14px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 50%; background: #C4291C"></span>Sold out</span>
+      </div>
+
+      <div style="padding: 8px 16px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <a href="F-Bill.dc.html" class="tap" style="text-decoration: none; height: 50px; border-radius: 25px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px {{accentGlow}}">Sell</a>
+        <button class="tap" style="height: 50px; border-radius: 25px; border: 0; background: {{accentTint}}; color: {{accent}}; font-size: 16px; font-weight: 700">Ask discount</button>
+      </div>
+    </div>
+
+    <div class="rise d3" style="background: #FFFFFF; border-radius: 20px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04)">
+      <div style="width: 44px; height: 44px; border-radius: 13px; background: #F1F0F7; color: #3A3A3C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="4"/><circle cx="9" cy="6.5" r="1.6"/></svg></div>
+      <div style="flex: 1"><div style="font-size: 16px; font-weight: 600">A35 Back cover</div><div style="font-size: 14px; color: #6B6880">Accessory · ₹499</div></div>
+      <span style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #E8F6EE; color: #1A7F45; font-size: 14px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1A7F45"></span>12 left</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 10px; align-items: center">
+    <nav style="flex: 1; height: 64px; border-radius: 32px; background: rgba(255,255,255,0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 12px 32px rgba(0,0,0,0.10); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; padding: 0 6px; font-size: 12px; font-weight: 600">
+      <a href="F-Home.dc.html" class="tap" style="text-decoration: none; height: 52px; color: #6B6880; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l8.5 7.3V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1v-9.5z"/></svg>Home</a>
+      <a href="F-Stock.dc.html" class="tap" style="text-decoration: none; height: 52px; border-radius: 26px; background: {{accentTint}}; color: {{accent}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zm0 2.3L5.2 8 12 11.7 18.8 8z"/></svg>Stock</a>
+      <a href="#" class="tap" style="text-decoration: none; height: 52px; color: #6B6880; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-6"/></svg>Customers</a>
+      <a href="#" class="tap" style="text-decoration: none; height: 52px; color: #6B6880; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</a>
+    </nav>
+    <a href="F-Bill.dc.html" class="tap" aria-label="New bill" style="width: 64px; height: 64px; border-radius: 32px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px {{accentGlow}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B4BFF","options":["#5B4BFF","#2457F5","#0E8A5F","#18181B"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { seg: 0 }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#5B4BFF';
+    const labels = ['All', 'Phones', 'Accessories'];
+    return {
+      accent,
+      accentTint: 'color-mix(in srgb, ' + accent + ' 10%, white)',
+      accentGlow: 'color-mix(in srgb, ' + accent + ' 35%, transparent)',
+      segs: labels.map((label, i) => ({
+        label,
+        on: this.state.seg === i ? 'true' : 'false',
+        bg: this.state.seg === i ? '#FFFFFF' : 'transparent',
+        shadow: this.state.seg === i ? '0 1px 3px rgba(0,0,0,0.12)' : 'none',
+        pick: () => this.setState({ seg: i })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

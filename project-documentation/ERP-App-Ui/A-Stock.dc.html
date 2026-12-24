@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Direction A stock lookup</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E40AF}a:hover{color:#172554}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FB; font-family: 'Mukta', sans-serif; color: #0F172A; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div style="background: #FFFFFF; padding: 16px 14px 12px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E2E8F0">
+    <div><div style="font-size: 22px; font-weight: 800; line-height: 1.1">स्टॉक</div><div style="font-size: 15px; color: #475569">Stock · phones and accessories</div></div>
+    <div style="border: 2px solid #1E40AF; border-radius: 14px; height: 54px; display: flex; align-items: center; padding: 0 6px 0 14px; gap: 10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+      <div style="flex: 1; font-size: 18px; font-weight: 600">a35</div>
+      <button aria-label="Search by voice" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: #EFF6FF; color: #1E40AF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    </div>
+    <div style="display: flex; gap: 8px; overflow: hidden; font-size: 15px; font-weight: 700">
+      <button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: #1E40AF; color: #FFFFFF; white-space: nowrap">सब · All</button>
+      <button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; white-space: nowrap">Samsung</button>
+      <button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; white-space: nowrap">Vivo</button>
+      <button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #FCD34D; background: #FFFBEB; color: #B45309; white-space: nowrap">कम स्टॉक</button>
+    </div>
+  </div>
+
+  <div style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div style="width: 56px; height: 56px; border-radius: 12px; background: #EFF6FF; color: #1E40AF; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <div style="flex: 1; line-height: 1.25"><div style="font-size: 19px; font-weight: 800">Galaxy A35 5G</div><div style="font-size: 15px; color: #475569">Samsung · 3 types · 5 pcs total</div></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #F0FDF4">
+          <div style="flex: 1; line-height: 1.25"><div style="font-size: 16px; font-weight: 700">8/128 · Navy</div><div style="font-size: 15px; color: #334155">₹30,999</div></div>
+          <div style="height: 34px; padding: 0 12px; border-radius: 17px; background: #15803D; color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center">4 हैं · In stock</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #FFFBEB">
+          <div style="flex: 1; line-height: 1.25"><div style="font-size: 16px; font-weight: 700">8/128 · Lilac</div><div style="font-size: 15px; color: #334155">₹30,999</div></div>
+          <div style="height: 34px; padding: 0 12px; border-radius: 17px; background: #B45309; color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center">1 बचा · Last 1</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #FEF2F2">
+          <div style="flex: 1; line-height: 1.25"><div style="font-size: 16px; font-weight: 700">8/256 · Navy</div><div style="font-size: 15px; color: #334155">₹33,999</div></div>
+          <div style="height: 34px; padding: 0 12px; border-radius: 17px; background: #B91C1C; color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center">ख़त्म · Out</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <a href="A-Bill.dc.html" style="text-decoration: none; height: 52px; border-radius: 12px; background: #C2410C; color: #FFFFFF; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>बेचें · Sell</a>
+        <button style="height: 52px; border-radius: 12px; border: 2px solid #1E40AF; background: #FFFFFF; color: #1E40AF; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>डिस्काउंट</button>
+      </div>
+      <button style="height: 44px; border: 0; background: transparent; color: #1E40AF; font-size: 16px; font-weight: 700; text-decoration: underline">वेटलिस्ट में जोड़ें · Add to waitlist</button>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <div style="width: 56px; height: 56px; border-radius: 12px; background: #EFF6FF; color: #1E40AF; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <div style="flex: 1; line-height: 1.25"><div style="font-size: 18px; font-weight: 800">Galaxy A35 Case</div><div style="font-size: 15px; color: #475569">Accessory · ₹499</div></div>
+      <div style="height: 34px; padding: 0 12px; border-radius: 17px; background: #15803D; color: #FFFFFF; font-size: 15px; font-weight: 700; display: flex; align-items: center">12 हैं</div>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #FFFFFF; border-top: 1px solid #E2E8F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 14px; font-weight: 600">
+    <a href="A-Home.dc.html" style="text-decoration: none; color: #475569; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>होम</a>
+    <a href="A-Stock.dc.html" style="text-decoration: none; color: #1E40AF; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>स्टॉक</a>
+    <a href="A-Bill.dc.html" style="text-decoration: none; color: #C2410C; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="width: 60px; height: 60px; border-radius: 50%; background: #C2410C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; margin-top: -30px; box-shadow: 0 4px 12px rgba(194,65,12,0.35)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>बिल</a>
+    <a href="#" style="text-decoration: none; color: #475569; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-6"/></svg>ग्राहक</a>
+    <a href="#" style="text-decoration: none; color: #475569; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>और</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

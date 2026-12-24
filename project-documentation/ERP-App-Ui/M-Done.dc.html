@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modern bill done</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.tap{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
+.tap:active{transform:scale(.96)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes draw{from{stroke-dashoffset:30}}
+.draw{stroke-dasharray:30;stroke-dashoffset:0;animation:draw .5s .35s ease-out backwards}
+@keyframes ring{from{transform:scale(.6);opacity:.6}to{transform:scale(1.5);opacity:0}}
+.ring{animation:ring 1.2s .2s ease-out backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.d1{animation-delay:.3s}.d2{animation-delay:.42s}.d3{animation-delay:.54s}
+@media (prefers-reduced-motion: reduce){.pop,.draw,.rise{animation:none}.ring{animation:none;opacity:0}.tap{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F5F7; font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; color: #1D1D1F; position: relative; overflow: hidden; letter-spacing: -0.01em; display: flex; flex-direction: column; align-items: center; padding: 96px 20px 28px">
+  <div style="position: relative; width: 112px; height: 112px">
+    <div class="ring" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; background: #34C759; opacity: 0"></div>
+    <div class="pop" style="position: absolute; inset: 0; border-radius: 50%; background: #34C759; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 36px rgba(52,199,89,0.35)">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path class="draw" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+  </div>
+
+  <div class="rise d1" style="text-align: center; margin-top: 28px">
+    <div style="font-size: 28px; font-weight: 800; letter-spacing: -0.03em">Bill created</div>
+    <div style="font-size: 16px; color: #6E6E73; margin-top: 4px">₹28,499 received by UPI</div>
+  </div>
+
+  <div class="rise d2" style="width: 100%; margin-top: 28px; background: #FFFFFF; border-radius: 24px; padding: 6px 18px; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
+    <div style="display: flex; justify-content: space-between; padding: 12px 0; font-size: 15px"><span style="color: #6E6E73">Bill no.</span><span style="font-weight: 600">#TT-2412-0091</span></div>
+    <div style="height: 1px; background: #EFEFF2"></div>
+    <div style="display: flex; justify-content: space-between; padding: 12px 0; font-size: 15px"><span style="color: #6E6E73">Customer</span><span style="font-weight: 600">Rahul Sharma</span></div>
+    <div style="height: 1px; background: #EFEFF2"></div>
+    <div style="display: flex; justify-content: space-between; padding: 12px 0; font-size: 15px"><span style="color: #6E6E73">Phone</span><span style="font-weight: 600">Galaxy A35 · 8/128</span></div>
+    <div style="height: 1px; background: #EFEFF2"></div>
+    <div style="display: flex; justify-content: space-between; padding: 12px 0; font-size: 15px"><span style="color: #6E6E73">Stock</span><span style="font-weight: 600">4 → 3 left</span></div>
+  </div>
+
+  <div class="rise d3" style="width: 100%; margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <button class="tap" style="height: 58px; border-radius: 29px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 10px 24px {{accentGlow}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>Send bill on WhatsApp</button>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button class="tap" style="height: 52px; border-radius: 26px; border: 0; background: #FFFFFF; color: #1D1D1F; font-size: 16px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.06)">Print</button>
+      <a href="M-Home.dc.html" class="tap" style="text-decoration: none; height: 52px; border-radius: 26px; background: #FFFFFF; color: #1D1D1F; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.06)">Go home</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2457F5","options":["#2457F5","#111111","#0E7C66","#6D4AFF"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#2457F5';
+    return { accent, accentGlow: 'color-mix(in srgb, ' + accent + ' 35%, transparent)' };
+  }
+}
+</script>
+</body>
+</html>

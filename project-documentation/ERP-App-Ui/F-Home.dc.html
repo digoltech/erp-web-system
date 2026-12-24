@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modern home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.tap{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .2s}
+.tap:hover{transform:translateY(-1px)}
+.tap:active{transform:scale(.95)}
+.row{transition:background-color .2s}.row:hover{background:#F7F7F9}.row:active{background:#EFEFF3}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}.d4{animation-delay:.24s}
+@keyframes grow{from{transform:scaleY(.2)}}
+.bar{transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards}
+@media (prefers-reduced-motion: reduce){.rise,.bar{animation:none}.tap,.row{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F6FA; font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; color: #15131F; position: relative; overflow: hidden; letter-spacing: -0.01em">
+  <div style="padding: 22px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <div class="rise" style="display: flex; align-items: flex-end; justify-content: space-between">
+      <div>
+        <div style="font-size: 14px; font-weight: 600; color: #6B6880">{{t.date}} · Main Store</div>
+        <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2">{{t.greet}}, Ravi</div>
+      </div>
+      <button class="tap" onClick="{{toggleLang}}" aria-label="Change language" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.06); font-size: 15px; font-weight: 700; color: #15131F">{{t.langBtn}}</button>
+    </div>
+
+    <div class="rise d1" style="height: 48px; border-radius: 14px; background: rgba(118,118,128,0.12); display: flex; align-items: center; gap: 10px; padding: 0 6px 0 14px; color: #6B6880">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <div style="flex: 1; font-size: 16px">{{t.search}}</div>
+      <button class="tap" aria-label="Scan IMEI" style="width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg></button>
+      <button class="tap" aria-label="Search by voice" style="width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    </div>
+
+    <div class="rise d2" style="background: #FFFFFF; border-radius: 24px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: flex-end">
+      <div>
+        <div style="font-size: 15px; font-weight: 600; color: #6B6880">{{t.today}}</div>
+        <div style="font-size: 34px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; margin-top: 2px">₹1,24,500</div>
+        <div style="font-size: 14px; font-weight: 600; color: #1A7F45; margin-top: 4px">{{t.bills}}</div>
+      </div>
+      <div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 5px; height: 56px">
+        <div class="bar" style="width: 8px; height: 26px; border-radius: 4px; background: #E5E5EA"></div>
+        <div class="bar" style="width: 8px; height: 34px; border-radius: 4px; background: #E5E5EA"></div>
+        <div class="bar" style="width: 8px; height: 22px; border-radius: 4px; background: #E5E5EA"></div>
+        <div class="bar" style="width: 8px; height: 40px; border-radius: 4px; background: #E5E5EA"></div>
+        <div class="bar" style="width: 8px; height: 30px; border-radius: 4px; background: #E5E5EA"></div>
+        <div class="bar" style="width: 8px; height: 44px; border-radius: 4px; background: #E5E5EA"></div>
+        <div class="bar" style="width: 8px; height: 56px; border-radius: 4px; background: {{accent}}"></div>
+      </div>
+    </div>
+
+    <div class="rise d3" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 14px; font-weight: 600; color: #15131F">
+      <a href="F-Bill.dc.html" class="tap" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <span style="width: 62px; height: 62px; border-radius: 20px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px {{accentGlow}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>{{t.newBill}}</a>
+      <a href="F-Stock.dc.html" class="tap" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <span style="width: 62px; height: 62px; border-radius: 20px; background: #FFFFFF; color: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>{{t.stock}}</a>
+      <a href="#" class="tap" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <span style="width: 62px; height: 62px; border-radius: 20px; background: #FFFFFF; color: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span>{{t.oldPhone}}</a>
+      <a href="#" class="tap" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <span style="width: 62px; height: 62px; border-radius: 20px; background: #FFFFFF; color: {{accent}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>{{t.customer}}</a>
+    </div>
+
+    <div class="rise d4" style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em">{{t.needs}}</div>
+      <div style="background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.04)">
+        <a href="F-Bill.dc.html" class="row" style="text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px; height: 64px; box-sizing: border-box">
+          <span style="width: 36px; height: 36px; border-radius: 11px; background: #E8F6EE; color: #1A7F45; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 16px; font-weight: 600">{{t.n1}}</span><span style="display: block; font-size: 14px; color: #6B6880">Rahul · Galaxy A35 · ₹28,499</span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <div style="height: 1px; background: #F0EFF5; margin-left: 64px"></div>
+        <a href="#" class="row" style="text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px; height: 64px; box-sizing: border-box">
+          <span style="width: 36px; height: 36px; border-radius: 11px; background: #FFF4E5; color: #B25E00; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a1 1 0 0 1-1 1A17 17 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span>
+          <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 16px; font-weight: 600">{{t.n2}}</span><span style="display: block; font-size: 14px; color: #6B6880">{{t.n2s}}</span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <div style="height: 1px; background: #F0EFF5; margin-left: 64px"></div>
+        <a href="#" class="row" style="text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px; height: 64px; box-sizing: border-box">
+          <span style="width: 36px; height: 36px; border-radius: 11px; background: {{accentTint}}; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span>
+          <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 16px; font-weight: 600">{{t.n3}}</span><span style="display: block; font-size: 14px; color: #6B6880">iPhone 13 · ₹18,000 – 21,000</span></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 10px; align-items: center">
+    <nav style="flex: 1; height: 64px; border-radius: 32px; background: rgba(255,255,255,0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 12px 32px rgba(0,0,0,0.10); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; padding: 0 6px; font-size: 12px; font-weight: 600">
+      <a href="F-Home.dc.html" class="tap" style="text-decoration: none; height: 52px; border-radius: 26px; background: {{accentTint}}; color: {{accent}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l8.5 7.3a1 1 0 0 1 .5.8V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-8.7a1 1 0 0 1 .5-.8z"/></svg>{{t.tHome}}</a>
+      <a href="F-Stock.dc.html" class="tap" style="text-decoration: none; height: 52px; color: #6B6880; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>{{t.tStock}}</a>
+      <a href="#" class="tap" style="text-decoration: none; height: 52px; color: #6B6880; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-6"/></svg>{{t.tCust}}</a>
+      <a href="#" class="tap" style="text-decoration: none; height: 52px; color: #6B6880; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>{{t.tMore}}</a>
+    </nav>
+    <a href="F-Bill.dc.html" class="tap" aria-label="New bill" style="width: 64px; height: 64px; border-radius: 32px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px {{accentGlow}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B4BFF","options":["#5B4BFF","#2457F5","#0E8A5F","#18181B"]},"lang":{"editor":"enum","options":["hi","en"],"default":"en"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lang: null }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#5B4BFF';
+    const lang = this.state.lang ?? this.props.lang ?? 'en';
+    const T = {
+      hi: { date: 'गुरु, 17 दिस', greet: 'नमस्ते', langBtn: 'EN', search: 'फ़ोन, ग्राहक या IMEI खोजें', today: 'आज की बिक्री', bills: '9 बिल · कल से 12% ज़्यादा', newBill: 'नया बिल', stock: 'स्टॉक', oldPhone: 'पुराना फ़ोन', customer: 'ग्राहक', needs: 'आपके काम', n1: 'डिस्काउंट मंज़ूर', n2: '3 कॉल करने हैं', n2s: 'आज के फ़ॉलो-अप', n3: 'पुराने फ़ोन का रेट आया', tHome: 'होम', tStock: 'स्टॉक', tCust: 'ग्राहक', tMore: 'और' },
+      en: { date: 'Thu, 17 Dec', greet: 'Hello', langBtn: 'हिं', search: 'Search phone or IMEI', today: "Today's sales", bills: '9 bills · 12% more than yesterday', newBill: 'New bill', stock: 'Stock', oldPhone: 'Old phone', customer: 'Customer', needs: 'Needs you', n1: 'Discount approved', n2: '3 calls to make', n2s: 'Follow-ups due today', n3: 'Old phone price ready', tHome: 'Home', tStock: 'Stock', tCust: 'Customers', tMore: 'More' }
+    };
+    return {
+      t: T[lang] || T.hi,
+      accent,
+      accentTint: 'color-mix(in srgb, ' + accent + ' 10%, white)',
+      accentGlow: 'color-mix(in srgb, ' + accent + ' 35%, transparent)',
+      toggleLang: () => this.setState({ lang: lang === 'hi' ? 'en' : 'hi' })
+    };
+  }
+}
+</script>
+</body>
+</html>

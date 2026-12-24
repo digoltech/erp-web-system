@@ -1,0 +1,1311 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 600,
+      "h": 1000,
+      "title": "A · Style guide",
+      "page": "first"
+    },
+    {
+      "file": "A-Home.dc.html",
+      "x": 680,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · Home",
+      "page": "first"
+    },
+    {
+      "file": "A-Bill.dc.html",
+      "x": 1150,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · New bill",
+      "page": "first"
+    },
+    {
+      "file": "A-Stock.dc.html",
+      "x": 1620,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · Stock lookup",
+      "page": "first"
+    },
+    {
+      "file": "B-Style.dc.html",
+      "x": 0,
+      "y": 1400,
+      "w": 600,
+      "h": 1000,
+      "title": "B · Style guide",
+      "page": "first"
+    },
+    {
+      "file": "B-Home.dc.html",
+      "x": 680,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "B · Home",
+      "page": "first"
+    },
+    {
+      "file": "B-Bill.dc.html",
+      "x": 1150,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "B · New bill",
+      "page": "first"
+    },
+    {
+      "file": "B-Stock.dc.html",
+      "x": 1620,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "B · Stock lookup",
+      "page": "first"
+    },
+    {
+      "file": "C-Style.dc.html",
+      "x": 0,
+      "y": 2800,
+      "w": 600,
+      "h": 1000,
+      "title": "C · Style guide",
+      "page": "first"
+    },
+    {
+      "file": "C-Home.dc.html",
+      "x": 680,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "C · Home",
+      "page": "first"
+    },
+    {
+      "file": "C-Bill.dc.html",
+      "x": 1150,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "C · New bill",
+      "page": "first"
+    },
+    {
+      "file": "C-Stock.dc.html",
+      "x": 1620,
+      "y": 2800,
+      "w": 390,
+      "h": 844,
+      "title": "C · Stock lookup",
+      "page": "first"
+    },
+    {
+      "file": "M-Home.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Option 1 · Home",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "M-Stock.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Option 1 · Stock",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "M-Bill.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Option 1 · New bill",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "M-Done.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Option 1 · Bill done",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "G-Home.dc.html",
+      "x": 0,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Option 2 · Home",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "G-Stock.dc.html",
+      "x": 470,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Option 2 · Stock",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "G-Bill.dc.html",
+      "x": 940,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Option 2 · New bill",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "D-Home.dc.html",
+      "x": 0,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Option 3 · Home",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "D-Stock.dc.html",
+      "x": 470,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Option 3 · Stock",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "D-Bill.dc.html",
+      "x": 940,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Option 3 · New bill",
+      "page": "modern",
+      "is_interactive": true
+    },
+    {
+      "file": "Colours.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 640,
+      "h": 844,
+      "title": "Colour options",
+      "page": "modern"
+    },
+    {
+      "file": "F-Home.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Final · Home",
+      "page": "final",
+      "is_interactive": true
+    },
+    {
+      "file": "F-Stock.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Final · Stock",
+      "page": "final",
+      "is_interactive": true
+    },
+    {
+      "file": "F-Bill.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Final · New bill",
+      "page": "final",
+      "is_interactive": true
+    },
+    {
+      "file": "F-Done.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Final · Bill done",
+      "page": "final",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Login.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Login",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Signup.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Create account",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Otp.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Enter code",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-SignupDone.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Account ready",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Forgot.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Forgot password",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-NewPass.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "New password",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Home.dc.html",
+      "x": 0,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Home · Staff",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-HomeManager.dc.html",
+      "x": 470,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Home · Manager",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-HomeAdmin.dc.html",
+      "x": 940,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Home · Owner",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Quick.dc.html",
+      "x": 1410,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Quick actions (+)",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Search.dc.html",
+      "x": 1880,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Search everything",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Notifications.dc.html",
+      "x": 2350,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "Notifications",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-BillCustomer.dc.html",
+      "x": 0,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "New bill · 1 Customer",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-BillItem.dc.html",
+      "x": 470,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "New bill · 2 Item",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-BillPay.dc.html",
+      "x": 940,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "New bill · 3 Payment",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-BillDone.dc.html",
+      "x": 1410,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Bill created",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Sales.dc.html",
+      "x": 1880,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Bills list",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-SaleDetail.dc.html",
+      "x": 2350,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Bill details",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-SaleEdit.dc.html",
+      "x": 2820,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Edit bill",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Stock.dc.html",
+      "x": 0,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Stock",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-PhoneDetail.dc.html",
+      "x": 470,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Phone details",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-PhoneAdd.dc.html",
+      "x": 940,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Add / edit phone",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-VariantAdd.dc.html",
+      "x": 1410,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Add type (sheet)",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-AccessoryAdd.dc.html",
+      "x": 1880,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "Add accessory",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-OldList.dc.html",
+      "x": 0,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Old phones",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-OldIntake.dc.html",
+      "x": 470,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Buy old phone · 1 Details",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-OldPhotos.dc.html",
+      "x": 940,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Buy old phone · 2 Photos",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-OldDetail.dc.html",
+      "x": 1410,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Old phone details",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-OldPrice.dc.html",
+      "x": 1880,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Set old phone price (manager)",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-OldBuy.dc.html",
+      "x": 2350,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Buy old phone · 3 Pay",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-OldDone.dc.html",
+      "x": 2820,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "Old phone bought",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-DiscountAsk.dc.html",
+      "x": 0,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "Ask discount",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Discounts.dc.html",
+      "x": 470,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "Discount requests",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-DiscountDetail.dc.html",
+      "x": 940,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "Discount status (staff)",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-DiscountDecide.dc.html",
+      "x": 1410,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "Approve discount (manager)",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Customers.dc.html",
+      "x": 0,
+      "y": 7800,
+      "w": 390,
+      "h": 844,
+      "title": "Customers",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CustomerDetail.dc.html",
+      "x": 470,
+      "y": 7800,
+      "w": 390,
+      "h": 844,
+      "title": "Customer profile",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CustomerAdd.dc.html",
+      "x": 940,
+      "y": 7800,
+      "w": 390,
+      "h": 844,
+      "title": "Add / edit customer",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CRM.dc.html",
+      "x": 0,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "CRM home",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Leads.dc.html",
+      "x": 470,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Leads",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-LeadDetail.dc.html",
+      "x": 940,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Lead profile",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-LeadAdd.dc.html",
+      "x": 1410,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Add lead",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Followups.dc.html",
+      "x": 1880,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Follow-ups",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-FollowupAdd.dc.html",
+      "x": 2350,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Add follow-up (sheet)",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Campaigns.dc.html",
+      "x": 2820,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Campaigns",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CampaignDetail.dc.html",
+      "x": 3290,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Campaign result",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CampaignAdd.dc.html",
+      "x": 3760,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "New campaign",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Templates.dc.html",
+      "x": 4230,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Message templates",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-TemplateDetail.dc.html",
+      "x": 4700,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Template preview",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-TemplateAdd.dc.html",
+      "x": 5170,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "New template",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Activities.dc.html",
+      "x": 5640,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Activity",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CRMFunnel.dc.html",
+      "x": 6110,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Lead funnel",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CRMRules.dc.html",
+      "x": 6580,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Lead rules",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-CRMFilters.dc.html",
+      "x": 7050,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "Choose customers",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Stores.dc.html",
+      "x": 0,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "Stores",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-StoreDetail.dc.html",
+      "x": 470,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "Store profile",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-StoreAdd.dc.html",
+      "x": 940,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "Add / edit store",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-StoreWhatsApp.dc.html",
+      "x": 1410,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "Store WhatsApp setup",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Staff.dc.html",
+      "x": 1880,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "Staff",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-StaffDetail.dc.html",
+      "x": 2350,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "Staff profile",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-StaffAdd.dc.html",
+      "x": 2820,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "Add / edit staff",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-More.dc.html",
+      "x": 0,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "More menu",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Reports.dc.html",
+      "x": 470,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Reports",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Tasks.dc.html",
+      "x": 940,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Tasks board",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-TaskAdd.dc.html",
+      "x": 1410,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "New task",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Action.dc.html",
+      "x": 1880,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Action center",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Profile.dc.html",
+      "x": 2350,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "My profile / edit",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-NotifSettings.dc.html",
+      "x": 2820,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Notification settings",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Privacy.dc.html",
+      "x": 3290,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Privacy and security",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Storage.dc.html",
+      "x": 3760,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Storage",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Exports.dc.html",
+      "x": 4230,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Downloads",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Help.dc.html",
+      "x": 4700,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Help",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-About.dc.html",
+      "x": 5170,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "About TalkTime",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Legal.dc.html",
+      "x": 5640,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Terms / Privacy policy",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-Audit.dc.html",
+      "x": 6110,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Change history",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "T-NotFound.dc.html",
+      "x": 6580,
+      "y": 11700,
+      "w": 390,
+      "h": 844,
+      "title": "Page not found",
+      "page": "app",
+      "is_interactive": true
+    },
+    {
+      "file": "V2-Soft-Home.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Style 1 · Home",
+      "page": "v2"
+    },
+    {
+      "file": "V2-Soft-Stock.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Style 1 · Stock",
+      "page": "v2"
+    },
+    {
+      "file": "V2-Soft-Detail.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Style 1 · Phone details",
+      "page": "v2"
+    },
+    {
+      "file": "V2-Soft-Bill.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Style 1 · New bill",
+      "page": "v2"
+    },
+    {
+      "file": "V2-Mono-Home.dc.html",
+      "x": 0,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "Style 2 · Home",
+      "page": "v2"
+    },
+    {
+      "file": "V2-Mono-Stock.dc.html",
+      "x": 470,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "Style 2 · Stock",
+      "page": "v2"
+    },
+    {
+      "file": "V2-Mono-Detail.dc.html",
+      "x": 940,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "Style 2 · Phone details",
+      "page": "v2"
+    },
+    {
+      "file": "V2-Mono-Bill.dc.html",
+      "x": 1410,
+      "y": 1270,
+      "w": 390,
+      "h": 844,
+      "title": "Style 2 · New bill",
+      "page": "v2"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "tA",
+      "x": 0,
+      "y": -320,
+      "w": 240,
+      "maxW": 2010,
+      "text": "A · Bharosa Blue (recommended)",
+      "kind": "title1",
+      "page": "first"
+    },
+    {
+      "id": "tB",
+      "x": 0,
+      "y": 1120,
+      "w": 240,
+      "maxW": 2010,
+      "text": "B · Rangeen Tiles (colour tiles)",
+      "kind": "title1",
+      "page": "first"
+    },
+    {
+      "id": "tC",
+      "x": 0,
+      "y": 2520,
+      "w": 240,
+      "maxW": 2010,
+      "text": "C · Ek Search (search + today's work)",
+      "kind": "title1",
+      "page": "first"
+    },
+    {
+      "id": "tM",
+      "x": 0,
+      "y": -320,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Option 1 · Clean (iPhone style)",
+      "kind": "title1",
+      "page": "modern"
+    },
+    {
+      "id": "tG",
+      "x": 0,
+      "y": 1000,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Option 2 · Smart Assist (voice + AI help)",
+      "kind": "title1",
+      "page": "modern"
+    },
+    {
+      "id": "tD",
+      "x": 0,
+      "y": 2300,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Option 3 · Dark Bento (premium dark)",
+      "kind": "title1",
+      "page": "modern"
+    },
+    {
+      "id": "tF",
+      "x": 0,
+      "y": -320,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Final · Clean layout + Indigo colour",
+      "kind": "title1",
+      "page": "final"
+    },
+    {
+      "id": "app_auth",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2740,
+      "text": "1 · Login & sign up",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_home",
+      "x": 0,
+      "y": 1000,
+      "w": 240,
+      "maxW": 2740,
+      "text": "2 · Home, search & alerts (Staff · Manager · Owner)",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_bill",
+      "x": 0,
+      "y": 2300,
+      "w": 240,
+      "maxW": 3210,
+      "text": "3 · New bill & bills",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_stock",
+      "x": 0,
+      "y": 3600,
+      "w": 240,
+      "maxW": 2270,
+      "text": "4 · Stock: new phones & accessories",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_old",
+      "x": 0,
+      "y": 4900,
+      "w": 240,
+      "maxW": 3210,
+      "text": "5 · Buy old phone (trade-in)",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_discount",
+      "x": 0,
+      "y": 6200,
+      "w": 240,
+      "maxW": 1800,
+      "text": "6 · Discount ask & approve",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_customers",
+      "x": 0,
+      "y": 7500,
+      "w": 240,
+      "maxW": 1800,
+      "text": "7 · Customers",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_crm",
+      "x": 0,
+      "y": 8800,
+      "w": 240,
+      "maxW": 7440,
+      "text": "8 · CRM: leads, follow-ups, campaigns, templates",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_stores",
+      "x": 0,
+      "y": 10100,
+      "w": 240,
+      "maxW": 3210,
+      "text": "9 · Stores & staff",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "app_more",
+      "x": 0,
+      "y": 11400,
+      "w": 240,
+      "maxW": 6970,
+      "text": "10 · More, reports, tasks & settings",
+      "kind": "title1",
+      "page": "app"
+    },
+    {
+      "id": "v2_Soft",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Style 1 · Soft Indigo: white cards, round pills, one indigo colour (like your 1st reference)",
+      "kind": "title1",
+      "page": "v2"
+    },
+    {
+      "id": "v2_Mono",
+      "x": 0,
+      "y": 1010,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Style 2 · Mono Pill: black & white pills, big elegant headings, small indigo touch (like your 2nd reference)",
+      "kind": "title1",
+      "page": "v2"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "app"
+  },
+  "pages": [
+    {
+      "id": "v2",
+      "name": "New modern samples (v2)"
+    },
+    {
+      "id": "app",
+      "name": "All app screens (Soft Indigo)"
+    },
+    {
+      "id": "final",
+      "name": "Final design"
+    },
+    {
+      "id": "modern",
+      "name": "Modern options"
+    },
+    {
+      "id": "first",
+      "name": "First ideas (old)"
+    }
+  ]
+}

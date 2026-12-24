@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark Bento stock</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.tap{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,background-color .25s,color .25s}
+.tap:active{transform:scale(.95)}
+.body{transition:fill .5s ease}
+.num{transition:color .4s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.float{animation:float 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.rise,.float{animation:none}.tap,.body,.num{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0B0B0E; font-family: 'Manrope', sans-serif; color: #F4F4F6; position: relative; overflow: hidden; letter-spacing: -0.01em">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 0">
+    <a href="D-Home.dc.html" class="tap" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #17171C; border: 1px solid #24242B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="flex: 1; height: 44px; border-radius: 22px; background: #17171C; border: 1px solid #24242B; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: #9A9AA5; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="color: #F4F4F6; font-weight: 600">a35</span></div>
+  </div>
+
+  <div class="rise" style="height: 250px; margin: 16px 16px 0; border-radius: 32px; background: #141418; border: 1px solid #22222A; display: flex; align-items: center; justify-content: center; position: relative">
+    <svg class="float" width="120" height="210" viewBox="0 0 120 210" role="img" aria-label="{{colourName}} phone">
+      <rect class="body" x="4" y="4" width="112" height="202" rx="22" fill="{{hex}}" stroke="#3A3A44" stroke-width="2"/>
+      <rect x="14" y="14" width="40" height="64" rx="14" fill="rgba(0,0,0,0.22)"/>
+      <circle cx="34" cy="30" r="9" fill="#0B0B0E" stroke="#4A4A55" stroke-width="2"/>
+      <circle cx="34" cy="52" r="9" fill="#0B0B0E" stroke="#4A4A55" stroke-width="2"/>
+      <circle cx="34" cy="72" r="5" fill="#0B0B0E"/>
+    </svg>
+    <div style="position: absolute; left: 18px; top: 16px; font-size: 13px; font-weight: 700; color: #9A9AA5">Samsung</div>
+  </div>
+
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div class="rise d1" style="display: flex; justify-content: space-between; align-items: baseline">
+      <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em">Galaxy A35 5G</div>
+      <div style="font-size: 20px; font-weight: 800">{{price}}</div>
+    </div>
+
+    <div class="rise d1" style="display: flex; align-items: center; gap: 12px">
+      <div style="font-size: 14px; font-weight: 600; color: #9A9AA5; width: 62px">Colour</div>
+      <sc-for list="{{colours}}" as="c" hint-placeholder-count="3">
+        <button class="tap" onClick="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" style="width: 44px; height: 44px; border-radius: 22px; background: transparent; border: 2px solid {{c.ring}}; padding: 4px; box-sizing: border-box"><span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: {{c.hex}}"></span></button>
+      </sc-for>
+      <div style="font-size: 14px; font-weight: 700">{{colourName}}</div>
+    </div>
+
+    <div class="rise d2" style="display: flex; align-items: center; gap: 10px">
+      <div style="font-size: 14px; font-weight: 600; color: #9A9AA5; width: 62px">Storage</div>
+      <sc-for list="{{sizes}}" as="s" hint-placeholder-count="2">
+        <button class="tap" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 15px; font-weight: 800">{{s.label}}</button>
+      </sc-for>
+    </div>
+
+    <div class="rise d2" style="background: #17171C; border: 1px solid #24242B; border-radius: 24px; padding: 14px 16px; display: flex; align-items: center; gap: 14px">
+      <div class="num" style="font-size: 40px; font-weight: 800; letter-spacing: -0.04em; color: {{stockColor}}; min-width: 48px; text-align: center">{{count}}</div>
+      <div style="flex: 1"><div style="font-size: 16px; font-weight: 800">{{stockLabel}}</div><div style="font-size: 14px; color: #9A9AA5">{{branchLine}}</div></div>
+    </div>
+  </div>
+
+  <div class="rise d3" style="position: absolute; left: 16px; right: 16px; bottom: 24px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px">
+    <button class="tap" style="height: 58px; border-radius: 29px; border: 1.5px solid #34343D; background: transparent; color: #F4F4F6; font-size: 16px; font-weight: 800">Ask discount</button>
+    <a href="D-Bill.dc.html" class="tap" style="text-decoration: none; height: 58px; border-radius: 29px; background: {{sellBg}}; color: {{sellFg}}; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{sellText}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F560","options":["#C8F560","#7AA2FF","#FF8A4C","#F4F4F6"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { c: 0, s: 0 }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#C8F560';
+    const C = [
+      { name: 'Navy', hex: '#26324F' },
+      { name: 'Lilac', hex: '#B9A6DE' },
+      { name: 'Ice Blue', hex: '#A9D3E8' }
+    ];
+    const S = [{ label: '8/128', price: '₹30,999' }, { label: '8/256', price: '₹33,999' }];
+    const stock = [[4, 0], [1, 2], [0, 5]];
+    const other = [[2, 3], [0, 1], [1, 0]];
+    const { c, s } = this.state;
+    const n = stock[c][s];
+    const o = other[c][s];
+    const col = n === 0 ? '#FF6B5E' : (n === 1 ? '#FFB547' : accent);
+    return {
+      hex: C[c].hex,
+      colourName: C[c].name,
+      price: S[s].price,
+      count: String(n),
+      stockColor: col,
+      stockLabel: n === 0 ? 'Sold out in this store' : (n === 1 ? 'Last piece in this store' : 'In stock in this store'),
+      branchLine: o > 0 ? 'Branch 2 has ' + o + ' more' : 'Not in other branches',
+      sellBg: n === 0 ? '#2A2A31' : accent,
+      sellFg: n === 0 ? '#F4F4F6' : '#0B0B0E',
+      sellText: n === 0 ? 'Add to waitlist' : 'Sell this',
+      colours: C.map((x, i) => ({ name: x.name, hex: x.hex, on: i === c ? 'true' : 'false', ring: i === c ? accent : 'transparent', pick: () => this.setState({ c: i }) })),
+      sizes: S.map((x, i) => ({ label: x.label, on: i === s ? 'true' : 'false', bg: i === s ? '#F4F4F6' : 'transparent', fg: i === s ? '#0B0B0E' : '#F4F4F6', border: i === s ? '#F4F4F6' : '#34343D', pick: () => this.setState({ s: i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

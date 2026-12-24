@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark Bento new bill</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.tap{transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,background-color .25s}
+.tap:active{transform:scale(.96)}
+.hold .fill{transition:width .25s ease}
+.hold:active .fill{width:100% !important;transition:width 1.1s linear}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.pop{animation:pop .4s cubic-bezier(.3,1.3,.5,1) backwards}
+@media (prefers-reduced-motion: reduce){.rise,.pop{animation:none}.tap,.hold .fill,.hold:active .fill{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0B0B0E; font-family: 'Manrope', sans-serif; color: #F4F4F6; position: relative; overflow: hidden; letter-spacing: -0.01em">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 0">
+    <a href="D-Home.dc.html" class="tap" aria-label="Close" style="width: 44px; height: 44px; border-radius: 22px; background: #17171C; border: 1px solid #24242B; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <div style="flex: 1; text-align: center; font-size: 16px; font-weight: 800">New bill</div>
+    <div style="width: 44px"></div>
+  </div>
+
+  <div class="rise" style="text-align: center; padding: 22px 0 6px">
+    <div style="font-size: 14px; font-weight: 600; color: #9A9AA5">Amount to collect</div>
+    <div style="font-size: 52px; font-weight: 800; letter-spacing: -0.05em; line-height: 1.1">₹28,499</div>
+    <div style="display: inline-flex; margin-top: 8px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(74,222,128,0.12); color: #4ADE80; font-size: 13px; font-weight: 800; align-items: center">₹2,500 discount approved</div>
+  </div>
+
+  <div style="padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <div class="rise d1" style="background: #17171C; border: 1px solid #24242B; border-radius: 24px; overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px">
+        <div style="width: 40px; height: 40px; border-radius: 20px; background: #24242B; color: {{accent}}; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">RS</div>
+        <div style="flex: 1"><div style="font-size: 16px; font-weight: 700">Rahul Sharma</div><div style="font-size: 13px; color: #9A9AA5">98XXX XX210</div></div>
+        <button class="tap" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #34343D; background: transparent; color: #F4F4F6; font-size: 13px; font-weight: 700">Change</button>
+      </div>
+      <div style="height: 1px; background: #24242B; margin-left: 68px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px">
+        <div style="width: 40px; height: 40px; border-radius: 13px; background: #24242B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F4F6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <div style="flex: 1"><div style="font-size: 16px; font-weight: 700">Galaxy A35 · 8/128 Navy</div><div style="font-size: 13px; color: #9A9AA5">IMEI …4471 · ₹30,999</div></div>
+      </div>
+    </div>
+
+    <div class="rise d2" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{pays}}" as="p" hint-placeholder-count="3">
+        <button class="tap" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="height: 64px; border-radius: 20px; border: 1.5px solid {{p.border}}; background: {{p.bg}}; color: {{p.fg}}; font-size: 16px; font-weight: 800">{{p.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showQr}}" hint-placeholder-val="{{ true }}">
+      <div class="pop" style="background: #F4F4F6; color: #0B0B0E; border-radius: 24px; padding: 14px 16px; display: flex; align-items: center; gap: 14px">
+        <svg width="76" height="76" viewBox="0 0 21 21" role="img" aria-label="Store UPI QR code" shape-rendering="crispEdges"><rect width="21" height="21" fill="#F4F4F6"/><path fill="#0B0B0E" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2v3h3V2zM16 2v3h3V2zM2 16v3h3v-3zM9 0h2v2H9zM9 3h1v3H9zM11 4h2v2h-2zM8 8h3v1H8zM12 8h2v3h-2zM15 9h3v1h-3zM19 8h2v2h-2zM8 10h2v3H8zM0 9h2v2H0zM3 8h3v2H3zM4 11h2v2H4zM10 14h2v2h-2zM13 12h2v2h-2zM16 12h3v2h-3zM9 17h3v2H9zM13 15h2v3h-2zM16 15h2v2h-2zM19 15h2v3h-2zM14 19h4v2h-4zM9 20h2v1H9z"/></svg>
+        <div style="flex: 1"><div style="font-size: 16px; font-weight: 800">Show this to customer</div><div style="font-size: 14px; color: #4A4A55; margin-top: 2px">Ask them to scan and pay</div></div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div class="rise d3" style="position: absolute; left: 16px; right: 16px; bottom: 24px">
+    <button class="hold" onClick="{{confirm}}" style="width: 100%; height: 64px; border-radius: 32px; border: 0; padding: 0; background: #24242B; position: relative; overflow: hidden; display: block">
+      <span class="fill" aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{fillW}}; background: {{accent}}; border-radius: 32px"></span>
+      <span style="position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 100%; font-size: 17px; font-weight: 800; color: {{btnFg}}">{{btnText}}</span>
+    </button>
+    <div style="text-align: center; font-size: 13px; color: #6E6E78; margin-top: 8px">{{hint}}</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F560","options":["#C8F560","#7AA2FF","#FF8A4C","#F4F4F6"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pay: 1, done: false }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#C8F560';
+    const done = this.state.done;
+    const labels = ['Cash', 'UPI', 'Card'];
+    return {
+      accent,
+      showQr: this.state.pay === 1 && !done,
+      pays: labels.map((label, i) => ({
+        label,
+        on: this.state.pay === i ? 'true' : 'false',
+        bg: this.state.pay === i ? '#F4F4F6' : '#17171C',
+        fg: this.state.pay === i ? '#0B0B0E' : '#F4F4F6',
+        border: this.state.pay === i ? '#F4F4F6' : '#24242B',
+        pick: () => this.setState({ pay: i, done: false })
+      })),
+      fillW: done ? '100%' : '0%',
+      btnFg: done ? '#0B0B0E' : '#F4F4F6',
+      btnText: done ? 'Bill created ✓' : 'Hold to confirm',
+      hint: done ? 'Bill sent to Rahul on WhatsApp' : 'Press and hold. Stops wrong taps.',
+      confirm: () => this.setState({ done: !done })
+    };
+  }
+}
+</script>
+</body>
+</html>

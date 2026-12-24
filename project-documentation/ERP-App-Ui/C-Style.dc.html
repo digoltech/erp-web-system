@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction C style guide</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;line-height:1.35}
+a{color:#0F766E}a:hover{color:#134E4A}
+</style>
+</helmet>
+<div style="width: 600px; height: 1000px; box-sizing: border-box; padding: 40px; background: #F5F7F7; font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif; color: #0B1F33; display: flex; flex-direction: column; gap: 26px; line-height: 1.35">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #0F766E">DIRECTION C</div>
+    <h1 style="margin: 0; font-size: 38px; line-height: 1.1; font-weight: 800">Ek Search</h1>
+    <p style="margin: 0; font-size: 17px; color: #334155">One big search bar does everything: type, speak or scan IMEI. Home shows only "today's work", so staff never hunt through menus.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 15px; font-weight: 700; color: #475569">COLOURS</div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 12px; background: #0B1F33"></div><div style="font-size: 13px"><b>Ink</b><br>#0B1F33</div></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 12px; background: #0F766E"></div><div style="font-size: 13px"><b>Teal action</b><br>#0F766E</div></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 12px; background: #C2410C"></div><div style="font-size: 13px"><b>Urgent</b><br>#C2410C</div></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 12px; background: #A16207"></div><div style="font-size: 13px"><b>Waiting</b><br>#A16207</div></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 64px; border-radius: 12px; background: #F5F7F7; border: 1px solid #CBD5E1"></div><div style="font-size: 13px"><b>Ground</b><br>#F5F7F7</div></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 15px; font-weight: 700; color: #475569">FONT · NOTO SANS (covers Hindi, Gujarati, Marathi, Tamil, Bengali…)</div>
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-size: 24px; font-weight: 800">आज के काम · Today's work</div>
+      <div style="font-size: 17px">Body 17 — same font family works for every Indian language</div>
+      <div style="font-size: 15px; color: #475569; font-weight: 600">Label 15 — smallest size</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 15px; font-weight: 700; color: #475569">MENU · search on top + 3 tabs</div>
+    <div style="background: #0B1F33; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="background: #FFFFFF; border-radius: 12px; height: 50px; display: flex; align-items: center; padding: 0 14px; font-size: 16px; color: #475569">Search phone, customer, IMEI…</div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; color: #FFFFFF; font-size: 15px; font-weight: 700">
+        <div style="background: #0F766E; border-radius: 10px; padding: 10px 0">काम · Work</div>
+        <div style="background: #13304D; border-radius: 10px; padding: 10px 0">+ नया · New</div>
+        <div style="background: #13304D; border-radius: 10px; padding: 10px 0">मैं · Me</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 15px; font-weight: 700; color: #475569">ICONS · sharp outline, 2px, in a soft square</div>
+    <div style="display: flex; gap: 14px">
+      <div style="width: 52px; height: 52px; border-radius: 12px; background: #CCFBF1; color: #0F766E; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" role="img" aria-label="Search"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+      <div style="width: 52px; height: 52px; border-radius: 12px; background: #CCFBF1; color: #0F766E; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" role="img" aria-label="Scan"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></svg></div>
+      <div style="width: 52px; height: 52px; border-radius: 12px; background: #FFEDD5; color: #C2410C; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" role="img" aria-label="Urgent"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div style="width: 52px; height: 52px; border-radius: 12px; background: #E2E8F0; color: #0B1F33; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" role="img" aria-label="Chat"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
+    </div>
+  </div>
+
+  <div style="background: #CCFBF1; border-radius: 14px; padding: 14px 18px; font-size: 16px; color: #134E4A">
+    <b>Best for:</b> busy stores where speed matters most. The app tells staff what to do next (call this lead, bill this discount). Needs good search and a barcode/IMEI scanner to shine.
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":600,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

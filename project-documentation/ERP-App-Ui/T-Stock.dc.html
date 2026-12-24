@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit}
+input{font-family:inherit}
+.scr{width:390px;height:844px;box-sizing:border-box;background:#F3F2F8;font-family:'Inter','Noto Sans Devanagari',sans-serif;color:#15131F;position:relative;overflow:hidden;letter-spacing:-0.01em;font-size:16px}
+.bd{position:absolute;inset:0;overflow-y:auto;padding:16px 20px 120px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;scrollbar-width:none}
+.bd::-webkit-scrollbar{display:none}
+.bd>*{flex-shrink:0}
+.bd.nt{padding-bottom:40px}.bd.cb{padding-bottom:130px}
+.tap{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .2s}
+.tap:hover{transform:translateY(-1px)}.tap:active{transform:scale(.95)}
+.row{transition:background-color .2s}.row:hover{background:#F8F8FB}.row:active{background:#EFEFF4}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}.d5{animation-delay:.25s}
+@keyframes grow{from{transform:scaleY(.15)}}.bar{transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes up{from{transform:translateY(100%)}}.sheet{animation:up .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes fade{from{opacity:0}}.dim{animation:fade .4s backwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) backwards}
+@media (prefers-reduced-motion: reduce){.rise,.bar,.sheet,.dim,.pop{animation:none}.tap,.row{transition:none}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.cbtn{width:44px;height:44px;border-radius:22px;background:#FFFFFF;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06);display:flex;align-items:center;justify-content:center;color:#15131F;flex:none}
+.cbtn.a{color:var(--a)}
+.tt{font-size:17px;font-weight:700;flex:1;text-align:center}
+.lt{font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.15}
+.sub{font-size:14px;color:#6B6880;font-weight:500}
+.mut{color:#6B6880}
+.sec{font-size:20px;font-weight:800;letter-spacing:-0.02em;display:flex;justify-content:space-between;align-items:baseline}
+.sec a{font-size:15px;font-weight:600;color:var(--a);letter-spacing:0}
+.card{background:#FFFFFF;border-radius:22px;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06)}
+.card.big{border-radius:26px;box-shadow:0 1px 2px rgba(30,20,90,.05),0 12px 30px rgba(30,20,90,.08)}
+.pad{padding:16px 18px}
+.lst{background:#FFFFFF;border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06)}
+.lr{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:64px;box-sizing:border-box;border-top:1px solid #F0EFF5}
+.lst>.lr:first-child,.lst>a:first-child .lr,.lst>.lr.f{border-top:0}
+.lr .tx{flex:1;min-width:0}
+.lr .t1{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .t2{display:block;font-size:14px;color:#6B6880;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .rt{text-align:right;font-size:15px;font-weight:700;white-space:nowrap}
+.lr .rt small{display:block;font-size:13px;font-weight:500;color:#6B6880}
+.ico{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none;background:#F1F0F7;color:#15131F}
+.ico.a{background:var(--at);color:var(--a)}.ico.g{background:#E8F6EE;color:#1A7F45}.ico.o{background:#FFF4E5;color:#B25E00}.ico.r{background:#FDECEC;color:#C62828}
+.av{width:42px;height:42px;border-radius:21px;background:var(--at);color:var(--a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.chv{color:#C7C7CC;flex:none}
+.bdg{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:700;white-space:nowrap}
+.bdg i{width:6px;height:6px;border-radius:3px;background:currentColor;display:block}
+.bdg.g{background:#E8F6EE;color:#1A7F45}.bdg.o{background:#FFF4E5;color:#B25E00}.bdg.r{background:#FDECEC;color:#C62828}.bdg.a{background:var(--at);color:var(--a)}.bdg.n{background:#F1F0F7;color:#6B6880}
+.btn{height:56px;border-radius:28px;background:var(--a);color:#FFFFFF;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px var(--ag);width:100%;box-sizing:border-box}
+.btn.t{background:var(--at);color:var(--a);box-shadow:none}
+.btn.w{background:#FFFFFF;color:#15131F;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06)}
+.btn.r{background:#FDECEC;color:#C62828;box-shadow:none}
+.btn.g{background:#1A7F45;box-shadow:0 8px 20px rgba(26,127,69,.25)}
+.btn.s{height:44px;border-radius:22px;font-size:15px}
+.srch{height:52px;border-radius:26px;background:#FFFFFF;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06);display:flex;align-items:center;gap:8px;padding:0 6px 0 18px;color:#6B6880;font-size:16px;flex:none}
+.srch .q{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch .q b{color:#15131F;font-weight:500}
+.srch .ib{width:40px;height:40px;border-radius:20px;color:var(--a);display:flex;align-items:center;justify-content:center;flex:none}.srch .ib.f{background:var(--a);color:#FFFFFF}
+.seg{display:flex;gap:8px;flex:none}
+.seg span{flex:1;height:42px;border-radius:21px;background:#FFFFFF;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#3C3A4A;white-space:nowrap;gap:5px}
+.seg span.on{background:var(--a);color:#FFFFFF;box-shadow:0 8px 18px var(--ag)}.seg span.on em{color:rgba(255,255,255,.8)}
+.seg span em{font-style:normal;font-size:12px;font-weight:700;color:var(--a)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:none;margin:-4px -20px;padding:4px 20px 8px}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:40px;padding:0 17px;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06);font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.chip.on{background:var(--a);color:#FFFFFF}
+.chip em{font-style:normal;color:#6B6880;font-weight:600}.chip.on em{color:rgba(255,255,255,.8)}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld>label{font-size:14px;font-weight:600;color:#6B6880}
+.inp{height:54px;border-radius:18px;background:#FFFFFF;border:1px solid #EEEDF5;box-shadow:0 1px 2px rgba(30,20,90,.04);display:flex;align-items:center;gap:10px;padding:0 14px;font-size:16px;color:#15131F;box-sizing:border-box}
+.inp.ph{color:#A09DB2}
+.inp.on{border:2px solid var(--a);box-shadow:0 0 0 4px var(--at)}
+.inp .ia{margin-left:auto;color:var(--a);display:flex}
+.inp.ta{height:88px;align-items:flex-start;padding-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{height:84px;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:700;position:relative;box-sizing:border-box}
+.opt.on{box-shadow:inset 0 0 0 2px var(--a),0 8px 20px var(--at);color:#15131F}
+.opt .oi{color:#3C3A4A}.opt.on .oi{color:var(--a)}
+.tick{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:10px;background:var(--a);color:#fff;display:flex;align-items:center;justify-content:center}
+.stat{background:#FFFFFF;border-radius:22px;padding:14px 16px;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06)}
+.stat .k{font-size:14px;font-weight:600;color:#6B6880}
+.stat .v{font-size:24px;font-weight:800;letter-spacing:-0.03em;margin-top:2px}
+.stat .s{font-size:13px;font-weight:600;margin-top:2px}
+.up{color:#1A7F45}.dn{color:#C62828}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #F0EFF5;font-size:15px;gap:12px}
+.kv:first-child{border-top:0}
+.kv span:first-child{color:#6B6880}.kv span:last-child{font-weight:600;text-align:right}
+.cta{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 26px;background:linear-gradient(rgba(243,242,248,0),#F3F2F8 30%);display:flex;flex-direction:column;gap:10px}
+.cta .rw{display:flex;gap:10px}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:3px;background:#E3E2EC;display:block}.steps i.on{background:var(--a)}
+.tabs{position:absolute;left:20px;right:20px;bottom:22px;display:flex;gap:10px;align-items:center}
+.tabs nav{flex:1;height:64px;border-radius:32px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(30,20,90,.14);display:flex;justify-content:space-between;align-items:center;padding:0 8px;font-size:15px;font-weight:700}
+.tabs nav a{height:48px;min-width:48px;color:#15131F;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:24px;position:relative}.tabs nav a span{display:none}
+.tabs nav a.on{background:var(--a);color:#FFFFFF;padding:0 16px;box-shadow:0 6px 16px var(--ag)}.tabs nav a.on span{display:inline}.tabs nav a.on b{left:auto;right:-4px;top:-4px;box-shadow:0 0 0 2px #fff}
+.tabs nav a b{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;border-radius:9px;background:#FF3B30;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box}
+.fab{width:64px;height:64px;border-radius:32px;background:var(--a);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px var(--ag);flex:none}
+.ov{position:absolute;inset:0;background:rgba(21,19,31,.35)}
+.sh{position:absolute;left:0;right:0;bottom:0;background:#F3F2F8;border-radius:28px 28px 0 0;padding:10px 20px 28px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.grab{width:40px;height:5px;border-radius:3px;background:#D4D3DD;margin:0 auto 4px}
+.tog{width:51px;height:31px;border-radius:16px;background:#E3E2EC;position:relative;flex:none}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:14px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15);transition:left .25s}
+.tog.on{background:#34C759}.tog.on::after{left:22px}
+.ph{background:#FFFFFF;box-shadow:0 1px 2px rgba(30,20,90,.05),0 8px 24px rgba(30,20,90,.06);border-radius:20px;display:flex;align-items:center;justify-content:center;color:#8E8AA6}
+.prog{height:8px;border-radius:4px;background:#ECEBF3;overflow:hidden}.prog i{display:block;height:100%;border-radius:4px;background:var(--a)}
+.note{font-size:14px;color:#6B6880;line-height:1.45}
+.big{font-size:34px;font-weight:800;letter-spacing:-0.035em;line-height:1.15}
+</style>
+</helmet>
+<div class="scr" style="--a: {{accent}}; --at: {{accentTint}}; --ag: {{accentGlow}}">
+<div class="bd "><div class="rise" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px"><div><div class="sub">Main Store · 1,240 items</div><div class="lt">Stock</div></div><a href="T-PhoneAdd.dc.html" class="cbtn tap a" aria-label="Add stock"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a></div><div class="srch rise d1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="q">Search model or scan IMEI</span><span class="ib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="ib f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg></span></div><div class="seg rise d1"><span class="on">New <em>212</em></span><span class="">Old <em>34</em></span><span class="">Accessories <em>96</em></span></div><div class="chips rise d1"><span class="chip tap on">All</span><span class="chip tap">Samsung</span><span class="chip tap">Apple</span><span class="chip tap">Xiaomi</span><span class="chip tap">Vivo</span><span class="chip tap">OnePlus</span><span class="chip tap">Low stock <em>6</em></span></div><a href="#" class="card tap rise d2" style="display:flex;align-items:center;gap:12px;padding:12px 16px"><span class="ico o"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><span style="flex:1"><span style="display:block;font-weight:700">6 items running low</span><span class="sub">Order before they finish</span></span><span class="chv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a><div class="grid2 rise d3"><a href="T-PhoneDetail.dc.html" class="card tap" style="padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px"><span style="height:128px;border-radius:16px;background:#F4F3F9;position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:12px;box-sizing:border-box"><svg width="80" height="104" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="pg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE0F5"/><stop offset="1" stop-color="#8FB2DD"/></linearGradient></defs><ellipse cx="52" cy="124" rx="24" ry="3.2" fill="rgba(20,18,40,0.14)"/><g transform="rotate(-10 50 62)"><rect x="25" y="6" width="50" height="110" rx="10" fill="url(#pg4)"/><rect x="25.6" y="6.6" width="48.8" height="108.8" rx="9.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/><rect x="30" y="11" width="21" height="27" rx="7" fill="rgba(0,0,0,0.10)"/><circle cx="36" cy="18" r="4" fill="#202026"/><circle cx="36" cy="31" r="4" fill="#202026"/><circle cx="45.5" cy="24.5" r="4" fill="#202026"/><circle cx="46" cy="15" r="1.3" fill="#fff6d8"/></g></svg><span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);height:24px;padding:0 10px;border-radius:12px;background:#FFFFFF;color:#4A4760;font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap">5 left</span></span><span style="text-align:center;display:block"><span style="display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Galaxy A35 5G</span><span style="display:block;font-size:13px;color:#6B6880">Samsung</span></span><span style="align-self:center;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--a);color:var(--a);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px">from ₹30,999</span></a><a href="T-PhoneDetail.dc.html" class="card tap" style="padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px"><span style="height:128px;border-radius:16px;background:#F4F3F9;position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:12px;box-sizing:border-box"><svg width="80" height="104" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="pg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6E1DA"/><stop offset="1" stop-color="#B9B1A6"/></linearGradient></defs><ellipse cx="52" cy="124" rx="24" ry="3.2" fill="rgba(20,18,40,0.14)"/><g transform="rotate(-10 50 62)"><rect x="25" y="6" width="50" height="110" rx="10" fill="url(#pg5)"/><rect x="25.6" y="6.6" width="48.8" height="108.8" rx="9.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/><rect x="30" y="11" width="21" height="27" rx="7" fill="rgba(0,0,0,0.10)"/><circle cx="36" cy="18" r="4" fill="#202026"/><circle cx="36" cy="31" r="4" fill="#202026"/><circle cx="45.5" cy="24.5" r="4" fill="#202026"/><circle cx="46" cy="15" r="1.3" fill="#fff6d8"/></g></svg><span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);height:24px;padding:0 10px;border-radius:12px;background:#FFFFFF;color:#4A4760;font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap">8 left</span></span><span style="text-align:center;display:block"><span style="display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">iPhone 15</span><span style="display:block;font-size:13px;color:#6B6880">Apple</span></span><span style="align-self:center;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--a);color:var(--a);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px">from ₹69,900</span></a><a href="T-PhoneDetail.dc.html" class="card tap" style="padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px"><span style="height:128px;border-radius:16px;background:#F4F3F9;position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:12px;box-sizing:border-box"><svg width="80" height="104" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="pg6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8F0E4"/><stop offset="1" stop-color="#9CCFB6"/></linearGradient></defs><ellipse cx="52" cy="124" rx="24" ry="3.2" fill="rgba(20,18,40,0.14)"/><g transform="rotate(-10 50 62)"><rect x="25" y="6" width="50" height="110" rx="10" fill="url(#pg6)"/><rect x="25.6" y="6.6" width="48.8" height="108.8" rx="9.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/><rect x="30" y="11" width="21" height="27" rx="7" fill="rgba(0,0,0,0.10)"/><circle cx="36" cy="18" r="4" fill="#202026"/><circle cx="36" cy="31" r="4" fill="#202026"/><circle cx="45.5" cy="24.5" r="4" fill="#202026"/><circle cx="46" cy="15" r="1.3" fill="#fff6d8"/></g></svg><span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);height:24px;padding:0 10px;border-radius:12px;background:#FFE9B8;color:#7A4B00;font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap">1 left</span></span><span style="text-align:center;display:block"><span style="display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Redmi Note 13</span><span style="display:block;font-size:13px;color:#6B6880">Xiaomi</span></span><span style="align-self:center;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--a);color:var(--a);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px">from ₹17,999</span></a><a href="T-PhoneDetail.dc.html" class="card tap" style="padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px"><span style="height:128px;border-radius:16px;background:#F4F3F9;position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:12px;box-sizing:border-box"><svg width="80" height="104" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="pg7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4DDFB"/><stop offset="1" stop-color="#B3A4EE"/></linearGradient></defs><ellipse cx="52" cy="124" rx="24" ry="3.2" fill="rgba(20,18,40,0.14)"/><g transform="rotate(-10 50 62)"><rect x="25" y="6" width="50" height="110" rx="10" fill="url(#pg7)"/><rect x="25.6" y="6.6" width="48.8" height="108.8" rx="9.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/><rect x="30" y="11" width="21" height="27" rx="7" fill="rgba(0,0,0,0.10)"/><circle cx="36" cy="18" r="4" fill="#202026"/><circle cx="36" cy="31" r="4" fill="#202026"/><circle cx="45.5" cy="24.5" r="4" fill="#202026"/><circle cx="46" cy="15" r="1.3" fill="#fff6d8"/></g></svg><span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);height:24px;padding:0 10px;border-radius:12px;background:#FFFFFF;color:#4A4760;font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap">3 left</span></span><span style="text-align:center;display:block"><span style="display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Vivo V30</span><span style="display:block;font-size:13px;color:#6B6880">Vivo</span></span><span style="align-self:center;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--a);color:var(--a);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px">from ₹33,999</span></a><a href="T-PhoneDetail.dc.html" class="card tap" style="padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px"><span style="height:128px;border-radius:16px;background:#F4F3F9;position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:12px;box-sizing:border-box"><svg width="80" height="104" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="pg8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A5A63"/><stop offset="1" stop-color="#232329"/></linearGradient></defs><ellipse cx="52" cy="124" rx="24" ry="3.2" fill="rgba(20,18,40,0.14)"/><g transform="rotate(-10 50 62)"><rect x="25" y="6" width="50" height="110" rx="10" fill="url(#pg8)"/><rect x="25.6" y="6.6" width="48.8" height="108.8" rx="9.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/><rect x="30" y="11" width="21" height="27" rx="7" fill="rgba(0,0,0,0.10)"/><circle cx="36" cy="18" r="4" fill="#202026"/><circle cx="36" cy="31" r="4" fill="#202026"/><circle cx="45.5" cy="24.5" r="4" fill="#202026"/><circle cx="46" cy="15" r="1.3" fill="#fff6d8"/></g></svg><span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);height:24px;padding:0 10px;border-radius:12px;background:#FDECEC;color:#C62828;font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap">Sold out</span></span><span style="text-align:center;display:block"><span style="display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Galaxy S24</span><span style="display:block;font-size:13px;color:#6B6880">Samsung</span></span><span style="align-self:center;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--a);color:var(--a);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px">from ₹74,999</span></a><a href="T-PhoneDetail.dc.html" class="card tap" style="padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px"><span style="height:128px;border-radius:16px;background:#F4F3F9;position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:12px;box-sizing:border-box"><svg width="80" height="104" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="pg9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8DDE4"/><stop offset="1" stop-color="#E3A9B8"/></linearGradient></defs><ellipse cx="52" cy="124" rx="24" ry="3.2" fill="rgba(20,18,40,0.14)"/><g transform="rotate(-10 50 62)"><rect x="25" y="6" width="50" height="110" rx="10" fill="url(#pg9)"/><rect x="25.6" y="6.6" width="48.8" height="108.8" rx="9.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/><rect x="30" y="11" width="21" height="27" rx="7" fill="rgba(0,0,0,0.10)"/><circle cx="36" cy="18" r="4" fill="#202026"/><circle cx="36" cy="31" r="4" fill="#202026"/><circle cx="45.5" cy="24.5" r="4" fill="#202026"/><circle cx="46" cy="15" r="1.3" fill="#fff6d8"/></g></svg><span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);height:24px;padding:0 10px;border-radius:12px;background:#FFFFFF;color:#4A4760;font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap">6 left</span></span><span style="text-align:center;display:block"><span style="display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">OnePlus Nord CE4</span><span style="display:block;font-size:13px;color:#6B6880">OnePlus</span></span><span style="align-self:center;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--a);color:var(--a);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px">from ₹24,999</span></a></div></div><div class="tabs"><nav><a href="T-Home.dc.html" class="tap" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Home</span></a><a href="T-Stock.dc.html" class="tap on" aria-label="Stock"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Stock</span></a><a href="T-Customers.dc.html" class="tap" aria-label="Customers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-6"/></svg><span>Customers</span></a><a href="T-More.dc.html" class="tap" aria-label="More"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></a></nav><a href="T-Quick.dc.html" class="fab tap" aria-label="New"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B4BFF","options":["#5B4BFF","#2457F5","#0E8A5F","#18181B"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#5B4BFF';
+    return {
+      accent,
+      accentTint: 'color-mix(in srgb, ' + accent + ' 11%, white)',
+      accentGlow: 'color-mix(in srgb, ' + accent + ' 35%, transparent)'
+    };
+  }
+}
+</script>
+</body>
+</html>
