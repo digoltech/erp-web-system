@@ -1,0 +1,7 @@
+TalkTime web UI - all screens
+
+TalkTime-web-UI-all-screens.pdf   All 100 pages in one file. Use the bookmarks, or click menus and buttons to jump.
+images/                           Every screen as a PNG at double size, in folders by module.
+web-pages/index.html              Open this in a browser to click through the screens. Works without a server.
+
+This is design only. Names, numbers and bills are sample data. Text in [BRACKETS] is for you to fill in.
