@@ -4,11 +4,10 @@ React + TypeScript + Vite + Tailwind CSS v4 + React Router.
 
 ## Start
 
-Needs Node 20.19+ or 22.12+.
+Needs Node 22.12+. Run `npm run setup` once in the repository root to install dependencies and git hooks.
 
 ```sh
 cd frontend
-npm install
 cp .env.example .env
 npm run dev
 ```

@@ -40,3 +40,6 @@ yarn-error.*
 expo-env.d.ts
 # @end expo-cli
 .env
+
+# Local leftovers from the removed Expo app
+mobile-app/

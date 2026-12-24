@@ -31,6 +31,13 @@
     "vite": "^8.4.5"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.12.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "oxlint --deny-warnings",
+      "prettier --write"
+    ],
+    "*.{js,json,css,md,html}": "prettier --write"
   }
 }
