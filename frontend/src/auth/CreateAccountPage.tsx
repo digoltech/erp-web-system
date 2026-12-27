@@ -1,49 +1,10 @@
+import { Eye, EyeOff } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 
 import { ApiError, api } from '@/lib/api'
 
 const PENDING_SIGNUP_EMAIL_KEY = 'talktime.pendingSignupEmail'
-
-function EyeIcon({ visible }: { visible: boolean }) {
-  if (visible) {
-    return (
-      <svg
-        width="17"
-        height="17"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6 0-10-7-10-7a21.77 21.77 0 0 1 5.06-5.94" />
-        <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19" />
-        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
-        <path d="M1 1l22 22" />
-      </svg>
-    )
-  }
-
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  )
-}
 
 function normalizeIndianPhone(raw: string): string {
   const digits = raw.replace(/\D/g, '')
@@ -116,29 +77,29 @@ export function CreateAccountPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[18px]">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4.5">
       <div>
-        <span className="text-[14px] font-semibold text-muted">Step 1 of 2</span>
+        <span className="text-sm font-semibold text-muted">Step 1 of 2</span>
         <h1 className="text-[32px] leading-[1.2] font-extrabold tracking-[-0.03em] text-ink">
           Create account
         </h1>
-        <p className="mt-[3px] text-[15px] text-muted">We will send a code to your email.</p>
+        <p className="mt-0.75 text-[15px] text-muted">We will send a code to your email.</p>
       </div>
 
       {error && (
         <div
           role="alert"
-          className="rounded-[14px] bg-danger-soft px-[14px] py-[10px] text-[13px] font-medium text-danger"
+          className="rounded-[14px] bg-danger-soft px-3.5 py-2.5 text-[13px] font-medium text-danger"
         >
           {error}
         </div>
       )}
 
-      <div className="flex flex-col gap-[6px]">
+      <div className="flex flex-col gap-1.5">
         <label htmlFor="signup-name" className="text-[13px] font-semibold text-[#5F5C74]">
           Full name
         </label>
-        <div className="flex min-h-[44px] items-center gap-[9px] rounded-[14px] bg-white px-[14px] shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
+        <div className="flex min-h-11 items-center gap-2.25 rounded-[14px] bg-white px-3.5 shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
           <input
             id="signup-name"
             name="name"
@@ -147,16 +108,16 @@ export function CreateAccountPage() {
             placeholder="Ravi Patel"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="w-full min-w-0 bg-transparent text-[14px] leading-normal text-ink outline-none placeholder:text-[#77748B]"
+            className="w-full min-w-0 bg-transparent text-sm leading-normal text-ink outline-none placeholder:text-[#77748B]"
           />
         </div>
       </div>
 
-      <div className="flex flex-col gap-[6px]">
+      <div className="flex flex-col gap-1.5">
         <label htmlFor="signup-email" className="text-[13px] font-semibold text-[#5F5C74]">
           Email
         </label>
-        <div className="flex min-h-[44px] items-center gap-[9px] rounded-[14px] bg-white px-[14px] shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
+        <div className="flex min-h-11 items-center gap-2.25 rounded-[14px] bg-white px-3.5 shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
           <input
             id="signup-email"
             name="email"
@@ -165,17 +126,17 @@ export function CreateAccountPage() {
             placeholder="ravi@talktime.in"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full min-w-0 bg-transparent text-[14px] leading-normal text-ink outline-none placeholder:text-[#77748B]"
+            className="w-full min-w-0 bg-transparent text-sm leading-normal text-ink outline-none placeholder:text-[#77748B]"
           />
         </div>
       </div>
 
-      <div className="flex flex-col gap-[6px]">
+      <div className="flex flex-col gap-1.5">
         <label htmlFor="signup-phone" className="text-[13px] font-semibold text-[#5F5C74]">
           Phone
         </label>
-        <div className="flex min-h-[44px] items-center gap-[9px] rounded-[14px] bg-white px-[14px] shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
-          <span className="shrink-0 text-[14px] font-semibold text-muted">+91</span>
+        <div className="flex min-h-11 items-center gap-2.25 rounded-[14px] bg-white px-3.5 shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
+          <span className="shrink-0 text-sm font-semibold text-muted">+91</span>
           <input
             id="signup-phone"
             name="phoneNumber"
@@ -185,16 +146,16 @@ export function CreateAccountPage() {
             placeholder="98765 43210"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
-            className="w-full min-w-0 bg-transparent text-[14px] leading-normal text-ink outline-none placeholder:text-[#77748B]"
+            className="w-full min-w-0 bg-transparent text-sm leading-normal text-ink outline-none placeholder:text-[#77748B]"
           />
         </div>
       </div>
 
-      <div className="flex flex-col gap-[6px]">
+      <div className="flex flex-col gap-1.5">
         <label htmlFor="signup-password" className="text-[13px] font-semibold text-[#5F5C74]">
           Password
         </label>
-        <div className="flex min-h-[44px] items-center gap-[9px] rounded-[14px] bg-white px-[14px] shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
+        <div className="flex min-h-11 items-center gap-2.25 rounded-[14px] bg-white px-3.5 shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
           <input
             id="signup-password"
             name="password"
@@ -203,7 +164,7 @@ export function CreateAccountPage() {
             placeholder="Make a strong password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="w-full min-w-0 bg-transparent text-[14px] leading-normal text-ink outline-none placeholder:text-[#77748B]"
+            className="w-full min-w-0 bg-transparent text-sm leading-normal text-ink outline-none placeholder:text-[#77748B]"
           />
           <button
             type="button"
@@ -211,7 +172,11 @@ export function CreateAccountPage() {
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             className="flex shrink-0 cursor-pointer items-center text-primary"
           >
-            <EyeIcon visible={showPassword} />
+            {showPassword ? (
+              <EyeOff size={17} aria-hidden="true" />
+            ) : (
+              <Eye size={17} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -219,12 +184,12 @@ export function CreateAccountPage() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[24px] bg-primary px-[18px] text-[15px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-3xl bg-primary px-4.5 text-[15px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-97 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? 'Sending code…' : 'Send code to email'}
       </button>
 
-      <p className="text-center text-[14px] text-muted">
+      <p className="text-center text-sm text-muted">
         Have an account?{' '}
         <Link to="/login" className="font-semibold text-primary hover:underline">
           Log in
