@@ -188,13 +188,13 @@ export function EnterCodePage() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[18px]">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4.5">
       <div>
-        <span className="text-[14px] font-semibold text-muted">Step 2 of 2</span>
+        <span className="text-sm font-semibold text-muted">Step 2 of 2</span>
         <h1 className="text-[32px] leading-[1.2] font-extrabold tracking-[-0.03em] text-ink">
           Enter the code
         </h1>
-        <p className="mt-[3px] text-[15px] text-muted">
+        <p className="mt-0.75 text-[15px] text-muted">
           {hasPresetEmail ? (
             <>
               We sent a 6-digit code to <strong className="font-bold text-ink">{email}</strong>
@@ -206,11 +206,11 @@ export function EnterCodePage() {
       </div>
 
       {!hasPresetEmail && (
-        <div className="flex flex-col gap-[6px]">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="otp-email" className="text-[13px] font-semibold text-[#5F5C74]">
             Email
           </label>
-          <div className="flex min-h-[44px] items-center gap-[9px] rounded-[14px] bg-white px-[14px] shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
+          <div className="flex min-h-11 items-center gap-2.25 rounded-[14px] bg-white px-3.5 shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow focus-within:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]">
             <input
               id="otp-email"
               name="email"
@@ -219,7 +219,7 @@ export function EnterCodePage() {
               placeholder="ravi@talktime.in"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full min-w-0 bg-transparent text-[14px] leading-normal text-ink outline-none placeholder:text-[#77748B]"
+              className="w-full min-w-0 bg-transparent text-sm leading-normal text-ink outline-none placeholder:text-[#77748B]"
             />
           </div>
         </div>
@@ -228,7 +228,7 @@ export function EnterCodePage() {
       {info && (
         <div
           role="status"
-          className="rounded-[14px] bg-success-soft px-[14px] py-[10px] text-[13px] font-medium text-success"
+          className="rounded-[14px] bg-success-soft px-3.5 py-2.5 text-[13px] font-medium text-success"
         >
           {info}
         </div>
@@ -237,13 +237,13 @@ export function EnterCodePage() {
       {error && (
         <div
           role="alert"
-          className="rounded-[14px] bg-danger-soft px-[14px] py-[10px] text-[13px] font-medium text-danger"
+          className="rounded-[14px] bg-danger-soft px-3.5 py-2.5 text-[13px] font-medium text-danger"
         >
           {error}
         </div>
       )}
 
-      <div className="flex gap-[10px]">
+      <div className="flex gap-2.5">
         {digits.map((digit, index) => (
           <div key={index} className="min-w-0 flex-1">
             <label htmlFor={`otp-${index}`} className="sr-only">
@@ -262,7 +262,7 @@ export function EnterCodePage() {
               onChange={(event) => handleDigitChange(index, event.target.value)}
               onKeyDown={(event) => handleKeyDown(index, event)}
               onPaste={handlePaste}
-              className="h-[60px] w-full rounded-[16px] bg-white text-center text-[24px] font-bold text-ink tabular-nums shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow outline-none focus:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]"
+              className="h-15 w-full rounded-2xl bg-white text-center text-2xl font-bold text-ink tabular-nums shadow-[inset_0_0_0_1px_#DDDAE8] transition-shadow outline-none focus:shadow-[inset_0_0_0_2px_#5B4BFF,0_0_0_4px_color-mix(in_srgb,#5B4BFF_10%,white)]"
             />
           </div>
         ))}
@@ -271,12 +271,12 @@ export function EnterCodePage() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[24px] bg-primary px-[18px] text-[15px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-3xl bg-primary px-4.5 text-[15px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-97 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? 'Verifying…' : 'Verify'}
       </button>
 
-      <p className="text-center text-[14px] text-muted">
+      <p className="text-center text-sm text-muted">
         {secondsLeft > 0 ? (
           <>Didn’t get it? Send again in {formatTimer(secondsLeft)}</>
         ) : (
