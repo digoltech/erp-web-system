@@ -1,12 +1,52 @@
 import { Mail } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
+
+import { ApiError, api } from '@/lib/api'
+
+interface ForgotPasswordLocationState {
+  email?: string
+}
+
+interface ApiMessageResponse {
+  success: boolean
+  message: string
+}
 
 export function ForgotPasswordpage() {
-  const [email, setEmail] = useState('')
+  const navigate = useNavigate()
+  const location = useLocation()
+  const state = (location.state as ForgotPasswordLocationState | null) ?? null
+  const [email, setEmail] = useState(state?.email ?? '')
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setError(null)
+
+    const trimmedEmail = email.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError('Enter a valid email address.')
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      await api<ApiMessageResponse>('/auth/forgot-password', {
+        method: 'POST',
+        body: { email: trimmedEmail },
+      })
+      navigate('/reset-password', { state: { email: trimmedEmail } })
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message || 'Unable to send a reset code. Please try again.'
+          : 'Unable to reach the server. Please try again.',
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -40,11 +80,21 @@ export function ForgotPasswordpage() {
         </div>
       </div>
 
+      {error && (
+        <div
+          role="alert"
+          className="mt-3 rounded-[14px] bg-danger-soft px-3.5 py-2.5 text-[13px] font-medium text-danger"
+        >
+          {error}
+        </div>
+      )}
+
       <button
         type="submit"
-        className="mt-3.5 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-3xl bg-primary px-4.5 text-[13px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-97"
+        disabled={submitting}
+        className="mt-3.5 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-3xl bg-primary px-4.5 text-[13px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-97 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        Send code
+        {submitting ? 'Sending…' : 'Send code'}
       </button>
 
       <Link

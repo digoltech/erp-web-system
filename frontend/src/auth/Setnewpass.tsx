@@ -1,15 +1,74 @@
 import { Check, Eye, EyeOff } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
+
+import { ApiError, api } from '@/lib/api'
+
+interface ResetPasswordLocationState {
+  email?: string
+}
+
+interface ApiMessageResponse {
+  success: boolean
+  message: string
+}
 
 export function Setnewpass() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const state = (location.state as ResetPasswordLocationState | null) ?? null
+  const [email] = useState(state?.email ?? '')
   const [code, setCode] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setError(null)
+
+    if (!email) {
+      setError('Start by requesting a reset code for your email address.')
+      return
+    }
+    if (!/^\d{6}$/.test(code)) {
+      setError('Enter the 6-digit code sent to your email.')
+      return
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters.')
+      return
+    }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.')
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const response = await api<ApiMessageResponse>('/auth/reset-password', {
+        method: 'POST',
+        body: { email, otp: code, newPassword: password },
+      })
+      navigate('/login', {
+        replace: true,
+        state: {
+          email,
+          verifiedMessage: response.message || 'Password reset successfully. Please log in.',
+        },
+      })
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message || 'Unable to reset your password. Please try again.'
+          : 'Unable to reach the server. Please try again.',
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const hasEightLetters = password.replace(/[^a-zA-Z]/g, '').length >= 8
@@ -24,7 +83,7 @@ export function Setnewpass() {
           Set new password
         </h1>
         <p className="mt-1 text-[13px] leading-[1.45] text-muted">
-          Use the code we sent to your email.
+          {email ? `Use the code we sent to ${email}.` : 'Use the code sent to your email.'}
         </p>
       </div>
 
@@ -46,6 +105,15 @@ export function Setnewpass() {
           />
         </div>
       </div>
+
+      {error && (
+        <div
+          role="alert"
+          className="mt-3 rounded-[14px] bg-danger-soft px-3.5 py-2.5 text-[13px] font-medium text-danger"
+        >
+          {error}
+        </div>
+      )}
 
       <div className="mt-3.5 flex flex-col gap-1.5">
         <label htmlFor="new-password" className="text-[13px] font-semibold text-[#5F5C74]">
@@ -136,11 +204,19 @@ export function Setnewpass() {
 
       <button
         type="submit"
-        disabled={!hasEightLetters || !hasNumber || !passwordsMatch}
+        disabled={submitting || !email || !hasEightLetters || !hasNumber || !passwordsMatch}
         className="mt-3.5 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-3xl bg-primary px-4.5 text-[13px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-97 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        Save password
+        {submitting ? 'Saving…' : 'Save password'}
       </button>
+
+      <Link
+        to="/forgot-password"
+        state={{ email }}
+        className="mt-4 text-center text-[13px] font-semibold text-primary hover:underline"
+      >
+        Request a new code
+      </Link>
     </form>
   )
 }
