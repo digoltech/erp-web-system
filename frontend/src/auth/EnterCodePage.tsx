@@ -132,18 +132,15 @@ export function EnterCodePage() {
 
     setSubmitting(true)
     try {
-      const response = await api<ApiMessageResponse>('/auth/confirm-registration', {
+      await api<ApiMessageResponse>('/auth/confirm-registration', {
         method: 'POST',
         body: { email: trimmedEmail, otp },
       })
 
       window.sessionStorage.removeItem(PENDING_SIGNUP_EMAIL_KEY)
-      navigate('/login', {
+      navigate('/account-ready', {
         replace: true,
-        state: {
-          email: trimmedEmail,
-          verifiedMessage: response.message || 'Account verified successfully. Please log in.',
-        },
+        state: { email: trimmedEmail },
       })
     } catch (err) {
       if (err instanceof ApiError) {

@@ -1,7 +1,14 @@
 import { Check } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
+
+interface AccountReadyLocationState {
+  email?: string
+}
 
 export function AccoutReadypage() {
+  const location = useLocation()
+  const state = (location.state as AccountReadyLocationState | null) ?? null
+
   return (
     <div className="mx-auto flex w-[320px] max-w-full flex-col items-center">
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#ECF9F1]">
@@ -19,6 +26,10 @@ export function AccoutReadypage() {
 
       <Link
         to="/login"
+        state={{
+          email: state?.email,
+          verifiedMessage: 'Account verified successfully. Please log in.',
+        }}
         className="mt-4.5 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-3xl bg-primary px-4.5 text-[13px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-97"
       >
         Go to login
