@@ -71,10 +71,11 @@ export function Setnewpass() {
     }
   }
 
-  const hasEightLetters = password.replace(/[^a-zA-Z]/g, '').length >= 8
+  const hasEightCharacters = password.length >= 8
   const hasNumber = /\d/.test(password)
   const passwordsMatch =
     confirmPassword.length > 0 && password.length > 0 && password === confirmPassword
+  const hasValidCode = /^\d{6}$/.test(code)
 
   return (
     <form onSubmit={handleSubmit} noValidate className="mx-auto flex w-[320px] max-w-full flex-col">
@@ -98,9 +99,10 @@ export function Setnewpass() {
             type="text"
             inputMode="numeric"
             autoComplete="one-time-code"
+            maxLength={6}
             placeholder="482 913"
             value={code}
-            onChange={(event) => setCode(event.target.value)}
+            onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
             className="w-full min-w-0 bg-transparent text-[13px] leading-normal text-ink outline-none placeholder:text-[#77748B]"
           />
         </div>
@@ -187,16 +189,20 @@ export function Setnewpass() {
         </div>
       </div>
 
-      <div className="mt-3.5 flex flex-col gap-1.5 text-[13px] text-[#22C55E]">
-        <p className="flex items-center gap-2">
+      <div className="mt-3.5 flex flex-col gap-1.5 text-[13px]">
+        <p
+          className={`flex items-center gap-2 ${hasEightCharacters ? 'text-[#22C55E]' : 'text-muted'}`}
+        >
           <Check size={14} strokeWidth={2.5} aria-hidden="true" />
-          At least 8 letters
+          At least 8 characters
         </p>
-        <p className="flex items-center gap-2">
+        <p className={`flex items-center gap-2 ${hasNumber ? 'text-[#22C55E]' : 'text-muted'}`}>
           <Check size={14} strokeWidth={2.5} aria-hidden="true" />
           One number
         </p>
-        <p className="flex items-center gap-2">
+        <p
+          className={`flex items-center gap-2 ${passwordsMatch ? 'text-[#22C55E]' : 'text-muted'}`}
+        >
           <Check size={14} strokeWidth={2.5} aria-hidden="true" />
           Both match
         </p>
@@ -204,7 +210,14 @@ export function Setnewpass() {
 
       <button
         type="submit"
-        disabled={submitting || !email || !hasEightLetters || !hasNumber || !passwordsMatch}
+        disabled={
+          submitting ||
+          !email ||
+          !hasValidCode ||
+          !hasEightCharacters ||
+          !hasNumber ||
+          !passwordsMatch
+        }
         className="mt-3.5 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-3xl bg-primary px-4.5 text-[13px] font-bold whitespace-nowrap text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)] transition active:scale-97 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? 'Saving…' : 'Save password'}
