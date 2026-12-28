@@ -183,17 +183,13 @@ export function LoginPage() {
           />
           Keep me logged in
         </label>
-        <button
-          type="button"
-          onClick={() =>
-            setInfo(
-              'Password reset screens are coming next. Use your registered email to reset once added.',
-            )
-          }
-          className="cursor-pointer text-sm font-semibold whitespace-nowrap text-primary hover:underline"
+        <Link
+          to="/forgot-password"
+          state={{ email: identifier.trim() }}
+          className="text-sm font-semibold whitespace-nowrap text-primary hover:underline"
         >
           Forgot password?
-        </button>
+        </Link>
       </div>
 
       <button
