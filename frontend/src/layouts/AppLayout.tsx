@@ -1,6 +1,9 @@
 import { NavLink, Outlet } from 'react-router'
 
-const links = [{ to: '/', label: 'Home' }]
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/login', label: 'Log in' },
+]
 
 export function AppLayout() {
   return (
