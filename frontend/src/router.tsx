@@ -7,8 +7,11 @@ import { ForgotPasswordpage } from '@/auth/ForgotPasswordpage'
 import { LoginPage } from '@/auth/LoginPage'
 import { Setnewpass } from '@/auth/Setnewpass'
 import { ManagerDashboard } from '@/Dashboards/ManagerDashboard'
+import { NotificationsPage } from '@/Dashboards/NotificationsPage'
 import { OwnerDashboard } from '@/Dashboards/OwnerDashboard'
 import { StaffDashboard } from '@/Dashboards/StaffDashboard'
+import { QuickActionPage } from '@/Dashboards/quickActionpage'
+import { SearchEverythingPage } from '@/Dashboards/SearchEverythingPage'
 import { AppLayout } from '@/layouts/AppLayout'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
@@ -56,10 +59,15 @@ export const router = createBrowserRouter([
           </RoleDashboard>
         ),
       },
+      { path: '/quick-actions', element: <QuickActionPage /> },
+      { path: '/search', element: <SearchEverythingPage /> },
+      { path: '/notifications', element: <NotificationsPage /> },
     ],
   },
   {
     element: <AppLayout />,
-    children: [{ path: '*', element: <NotFoundPage /> }],
+    children: [
+      { path: '*', element: <NotFoundPage /> },
+    ],
   },
 ])
