@@ -171,7 +171,12 @@ export function Setnewpass() {
             className="w-full min-w-0 bg-transparent text-[13px] leading-normal text-ink outline-none placeholder:text-[#77748B]"
           />
           {passwordsMatch ? (
-            <Check size={15} strokeWidth={2.5} className="ml-2 shrink-0 text-[#22C55E]" aria-hidden="true" />
+            <Check
+              size={15}
+              strokeWidth={2.5}
+              className="ml-2 shrink-0 text-[#22C55E]"
+              aria-hidden="true"
+            />
           ) : (
             <button
               type="button"

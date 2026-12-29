@@ -95,7 +95,7 @@ export function LoginPage() {
         <h1 className="text-[32px] leading-[1.2] font-extrabold tracking-[-0.03em] text-ink">
           Welcome back
         </h1>
-        <p className="mt-0.75 text-[15px] text-muted">Log in to TalkTime</p>
+        <p className="mt-0.75 text-[15px] text-muted">Log in to ERP SYS</p>
       </div>
 
       {info && (

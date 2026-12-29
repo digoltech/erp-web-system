@@ -6,8 +6,11 @@ import { EnterCodePage } from '@/auth/EnterCodePage'
 import { ForgotPasswordpage } from '@/auth/ForgotPasswordpage'
 import { LoginPage } from '@/auth/LoginPage'
 import { Setnewpass } from '@/auth/Setnewpass'
+import { ManagerDashboard } from '@/Dashboards/ManagerDashboard'
+import { OwnerDashboard } from '@/Dashboards/OwnerDashboard'
 import { AppLayout } from '@/layouts/AppLayout'
 import { AuthLayout } from '@/layouts/AuthLayout'
+import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
@@ -21,6 +24,13 @@ export const router = createBrowserRouter([
       { path: '/account-ready', element: <AccoutReadypage /> },
       { path: '/forgot-password', element: <ForgotPasswordpage /> },
       { path: '/reset-password', element: <Setnewpass /> },
+    ],
+  },
+  {
+    element: <DashboardLayout />,
+    children: [
+      { path: '/dashboard/manager', element: <ManagerDashboard /> },
+      { path: '/dashboard/owner', element: <OwnerDashboard /> },
     ],
   },
   {
