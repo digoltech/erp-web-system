@@ -137,7 +137,7 @@ export function StaffDashboard() {
               </Link>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] border-separate border-spacing-0 text-sm">
+              <table className="w-full min-w-140 border-separate border-spacing-0 text-sm">
                 <thead>
                   <tr className="bg-[#F8F7FB] text-left text-[13px] font-semibold text-muted">
                     <th scope="col" className="px-4 py-2.5">
