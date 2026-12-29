@@ -109,6 +109,13 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ]
 
+const STAFF_NAV_GROUPS = NAV_GROUPS.map((group) => ({
+  ...group,
+  items: group.items.filter(
+    (item) => !['Tasks', 'Reports', 'Stores', 'Staff'].includes(item.label),
+  ),
+})).filter((group) => group.items.length > 0)
+
 function getRoleLabel(rawRole?: string): string {
   if (rawRole === 'ADMIN') return 'Owner'
   if (rawRole === 'STORE_MANAGER') return 'Manager'
@@ -116,26 +123,51 @@ function getRoleLabel(rawRole?: string): string {
   return 'Manager'
 }
 
-function readStoredUser(): { role?: string; storeId?: number | string | null } | null {
+function readStoredUser(): {
+  name?: string
+  role?: string
+  storeId?: number | string | null
+  storeName?: string | null
+} | null {
   try {
     const raw =
       window.localStorage.getItem('talktime.user') ?? window.sessionStorage.getItem('talktime.user')
-    return raw ? (JSON.parse(raw) as { role?: string; storeId?: number | string | null }) : null
+    return raw
+      ? (JSON.parse(raw) as {
+          name?: string
+          role?: string
+          storeId?: number | string | null
+          storeName?: string | null
+        })
+      : null
   } catch {
     return null
   }
 }
 
+function getHomePathForRole(role?: string): string {
+  if (role === 'ADMIN') return '/dashboard/owner'
+  if (role === 'EMPLOYEE') return '/dashboard/staff'
+  return '/dashboard/manager'
+}
+
 export function DashboardLayout() {
   const storedUser = useMemo(() => readStoredUser(), [])
+  const navGroups = storedUser?.role === 'EMPLOYEE' ? STAFF_NAV_GROUPS : NAV_GROUPS
   const [meta, setMetaState] = useState<DashboardShellMeta>(() => {
     const roleLabel = getRoleLabel(storedUser?.role)
+    const userName = storedUser?.name?.trim() || roleLabel
     return {
       ...DEFAULT_META,
-      userName: roleLabel,
+      homePath: getHomePathForRole(storedUser?.role),
+      userName,
       userRole: roleLabel,
-      userInitials: roleLabel.slice(0, 2).toUpperCase(),
-      storeName: storedUser?.storeId ? `Store #${storedUser.storeId}` : 'No store assigned',
+      userInitials: userName.slice(0, 2).toUpperCase(),
+      storeName:
+        storedUser?.role === 'ADMIN'
+          ? 'All stores'
+          : storedUser?.storeName?.trim() ||
+            (storedUser?.storeId ? `Store #${storedUser.storeId}` : 'No store assigned'),
     }
   })
 
@@ -191,7 +223,7 @@ export function DashboardLayout() {
           <span className="hidden flex-1 whitespace-nowrap lg:inline">Home</span>
         </NavLink>
 
-        {NAV_GROUPS.map((group) => (
+        {navGroups.map((group) => (
           <div key={group.heading} className="flex flex-col gap-0.5">
             <span className="hidden px-3 pt-3.5 pb-1.25 text-xs font-semibold text-muted lg:block">
               {group.heading}
