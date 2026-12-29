@@ -14,7 +14,7 @@ function normalizeIndianPhone(raw: string): string {
   return digits
 }
 
-export function CreateAccountPage() {
+export function CreateAccountPage() { 
   const navigate = useNavigate()
 
   const [name, setName] = useState('')
