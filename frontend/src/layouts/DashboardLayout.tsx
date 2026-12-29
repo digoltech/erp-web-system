@@ -105,6 +105,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Stores', to: '/stores', icon: Store },
       { label: 'Staff', to: '/staff', icon: User },
       { label: 'Settings', to: '/settings', icon: Settings },
+      { label: 'Search', to: '/search', icon: Search },
     ],
   },
 ]
