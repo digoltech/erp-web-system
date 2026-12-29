@@ -12,8 +12,10 @@ interface LoginResponse {
     refreshToken: string
     user: {
       id: string
+      name?: string
       role: string
       storeId: string | null
+      storeName?: string | null
     }
   }
 }
@@ -66,6 +68,17 @@ export function LoginPage() {
         body: { identifier: trimmedIdentifier, password },
       })
 
+      const dashboardPaths: Record<string, string> = {
+        ADMIN: '/dashboard/owner',
+        STORE_MANAGER: '/dashboard/manager',
+        EMPLOYEE: '/dashboard/staff',
+      }
+      const homePath = dashboardPaths[response.data.user.role]
+      if (!homePath) {
+        setError('This account role does not have a dashboard configured.')
+        return
+      }
+
       const targetStore = keepLoggedIn ? window.localStorage : window.sessionStorage
       const otherStore = keepLoggedIn ? window.sessionStorage : window.localStorage
 
@@ -74,7 +87,7 @@ export function LoginPage() {
       targetStore.setItem(STORAGE_KEYS.refreshToken, response.data.refreshToken)
       targetStore.setItem(STORAGE_KEYS.user, JSON.stringify(response.data.user))
 
-      navigate('/', { replace: true })
+      navigate(homePath, { replace: true })
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message || 'Unable to log in. Please try again.')

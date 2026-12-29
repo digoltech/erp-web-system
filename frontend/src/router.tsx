@@ -9,9 +9,11 @@ import { Setnewpass } from '@/auth/Setnewpass'
 import { ManagerDashboard } from '@/Dashboards/ManagerDashboard'
 import { NotificationsPage } from '@/Dashboards/NotificationsPage'
 import { OwnerDashboard } from '@/Dashboards/OwnerDashboard'
+import { StaffDashboard } from '@/Dashboards/StaffDashboard'
 import { AppLayout } from '@/layouts/AppLayout'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
+import { RoleDashboard } from '@/layouts/RoleDashboard'
 import { QuickActionPage } from '@/Dashboards/quickActionpage'
 import { SearchEverythingPage } from '@/Dashboards/SearchEverythingPage'
 import { HomePage } from '@/pages/HomePage'
@@ -32,8 +34,30 @@ export const router = createBrowserRouter([
   {
     element: <DashboardLayout />,
     children: [
-      { path: '/dashboard/manager', element: <ManagerDashboard /> },
-      { path: '/dashboard/owner', element: <OwnerDashboard /> },
+      {
+        path: '/dashboard/manager',
+        element: (
+          <RoleDashboard role="STORE_MANAGER">
+            <ManagerDashboard />
+          </RoleDashboard>
+        ),
+      },
+      {
+        path: '/dashboard/owner',
+        element: (
+          <RoleDashboard role="ADMIN">
+            <OwnerDashboard />
+          </RoleDashboard>
+        ),
+      },
+      {
+        path: '/dashboard/staff',
+        element: (
+          <RoleDashboard role="EMPLOYEE">
+            <StaffDashboard />
+          </RoleDashboard>
+        ),
+      },
       { path: '/quick-actions', element: <QuickActionPage /> },
       { path: '/search', element: <SearchEverythingPage /> },
       { path: '/notifications', element: <NotificationsPage /> },
