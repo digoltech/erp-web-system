@@ -152,7 +152,7 @@ export function DashboardLayout() {
       {/* Sidebar: desktop full (236px), tablet icon rail (72px), hidden on mobile */}
       <nav
         aria-label="Main menu"
-        className="hidden w-18 shrink-0 flex-col gap-0.5 bg-white px-3 py-4 shadow-[1px_0_0_#ECEAF4] md:flex lg:w-[236px] lg:px-3.5 lg:pt-4.5 lg:pb-6"
+        className="hidden w-18 shrink-0 flex-col gap-0.5 bg-white px-3 py-4 shadow-[1px_0_0_#ECEAF4] md:flex lg:w-59 lg:px-3.5 lg:pt-4.5 lg:pb-6"
       >
         <Link
           to={meta.homePath}
@@ -269,7 +269,7 @@ export function DashboardLayout() {
             >
               <Bell size={18} aria-hidden="true" />
               {meta.badges.notifications > 0 && (
-                <b className="absolute top-[3px] right-[2px] flex h-4.5 min-w-4.5 items-center justify-center rounded-[9px] bg-[#C62828] px-1 text-[11px] font-bold text-white">
+                <b className="absolute top-0.75 right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-[9px] bg-[#C62828] px-1 text-[11px] font-bold text-white">
                   {meta.badges.notifications}
                 </b>
               )}
@@ -296,7 +296,7 @@ export function DashboardLayout() {
       {/* Mobile bottom tab bar + floating action button */}
       <nav
         aria-label="Quick menu"
-        className="fixed right-3 bottom-3.5 left-3 z-20 flex h-[62px] items-center justify-around rounded-[31px] bg-white pr-[74px] pl-2.5 shadow-[0_12px_36px_rgba(30,20,90,0.18)] md:hidden"
+        className="fixed right-3 bottom-3.5 left-3 z-20 flex h-15.5 items-center justify-around rounded-[31px] bg-white pr-18.5 pl-2.5 shadow-[0_12px_36px_rgba(30,20,90,0.18)] md:hidden"
       >
         <NavLink
           to={meta.homePath}
@@ -346,7 +346,7 @@ export function DashboardLayout() {
         <Link
           to="/sales/new"
           aria-label="New bill"
-          className="absolute top-[5px] right-[5px] flex size-13 items-center justify-center rounded-[26px] bg-primary text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)]"
+          className="absolute top-1.25 right-1.25 flex size-13 items-center justify-center rounded-[26px] bg-primary text-white shadow-[0_6px_16px_color-mix(in_srgb,#5B4BFF_30%,transparent)]"
         >
           <Plus size={24} strokeWidth={2.4} aria-hidden="true" />
         </Link>

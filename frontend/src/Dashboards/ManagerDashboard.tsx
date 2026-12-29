@@ -381,7 +381,7 @@ export function ManagerDashboard() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <span className="font-semibold text-muted">Store sales today</span>
-                <div className="text-[30px] leading-[1.25] font-extrabold tracking-[-0.03em] text-ink md:text-[34px]">
+                <div className="text-3xl leading-tight font-extrabold tracking-[-0.03em] text-ink md:text-[34px]">
                   {loading ? '…' : formatINR(todayRevenue)}
                 </div>
                 <span className="font-semibold text-success">
@@ -418,11 +418,11 @@ export function ManagerDashboard() {
                       {bar.label}: {formatCompactINR(bar.revenue)}
                     </span>
                   )}
-                  <span className="mb-1.25 min-h-[17px] text-xs font-bold whitespace-nowrap text-ink">
+                  <span className="mb-1.25 min-h-4.25 text-xs font-bold whitespace-nowrap text-ink">
                     {bar.showLabel ? formatCompactINR(bar.revenue) : ''}
                   </span>
                   <span
-                    className={`w-full max-w-[34px] rounded-t-[6px] ${
+                    className={`w-full max-w-8.5 rounded-t-md ${
                       bar.isToday
                         ? bar.revenue > 0
                           ? 'bg-primary'
@@ -431,7 +431,7 @@ export function ManagerDashboard() {
                     }`}
                     style={{ height: `${bar.heightPx > 0 ? bar.heightPx : 6}px` }}
                   />
-                  <span className="mt-1.75 h-[19px] text-xs whitespace-nowrap text-muted">
+                  <span className="mt-1.75 h-4.75 text-xs whitespace-nowrap text-muted">
                     {bar.label}
                   </span>
                 </div>
@@ -454,7 +454,7 @@ export function ManagerDashboard() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] border-separate border-spacing-0 text-sm">
+              <table className="w-full min-w-140 border-separate border-spacing-0 text-sm">
                 <thead>
                   <tr>
                     <th
@@ -545,7 +545,7 @@ export function ManagerDashboard() {
                   <Link
                     key={item.id}
                     to={item.to}
-                    className={`flex min-h-[58px] items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface ${
+                    className={`flex min-h-14.5 items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface ${
                       idx > 0 ? 'border-t border-[#F0EFF5]' : ''
                     }`}
                   >
@@ -585,7 +585,7 @@ export function ManagerDashboard() {
               className="flex flex-col gap-0.5 rounded-[20px] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)] transition-colors hover:bg-surface"
             >
               <span className="font-semibold text-muted">Follow-ups late</span>
-              <span className="text-[26px] leading-[1.25] font-extrabold tracking-[-0.03em] text-ink">
+              <span className="text-[26px] leading-tight font-extrabold tracking-[-0.03em] text-ink">
                 {followUpsLateCount}
               </span>
               <span
@@ -602,7 +602,7 @@ export function ManagerDashboard() {
               className="flex flex-col gap-0.5 rounded-[20px] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)] transition-colors hover:bg-surface"
             >
               <span className="font-semibold text-muted">Low stock</span>
-              <span className="text-[26px] leading-[1.25] font-extrabold tracking-[-0.03em] text-ink">
+              <span className="text-[26px] leading-tight font-extrabold tracking-[-0.03em] text-ink">
                 0 items
               </span>
               <span className="text-[13px] font-semibold text-muted">All stocked</span>
@@ -646,7 +646,7 @@ export function ManagerDashboard() {
                     <Link
                       key={item.id}
                       to="/action-center"
-                      className={`flex min-h-[58px] items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface ${
+                      className={`flex min-h-14.5 items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface ${
                         idx > 0 ? 'border-t border-[#F0EFF5]' : ''
                       }`}
                     >

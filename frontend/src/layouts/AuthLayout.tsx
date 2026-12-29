@@ -19,7 +19,7 @@ export function AuthLayout() {
       </section>
 
       <section className="flex min-w-0 flex-1 items-start justify-center px-6 py-10 md:flex-[1_1_54%] md:items-center">
-        <div className="flex w-[400px] max-w-full flex-col gap-[18px]">
+        <div className="flex w-100 max-w-full flex-col gap-4.5">
           <Outlet />
         </div>
       </section>

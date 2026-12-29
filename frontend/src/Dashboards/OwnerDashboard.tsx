@@ -477,7 +477,7 @@ export function OwnerDashboard() {
           className="flex flex-col gap-0.5 rounded-[20px] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)] transition-colors hover:bg-surface"
         >
           <span className="font-semibold text-muted">{salesMetricLabel}</span>
-          <span className="text-[26px] leading-[1.25] font-extrabold tracking-[-0.03em] text-ink">
+          <span className="text-[26px] leading-tight font-extrabold tracking-[-0.03em] text-ink">
             {formatINR(kpiRevenue)}
           </span>
           <span className="text-[13px] font-semibold text-muted">
@@ -490,7 +490,7 @@ export function OwnerDashboard() {
           className="flex flex-col gap-0.5 rounded-[20px] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)] transition-colors hover:bg-surface"
         >
           <span className="font-semibold text-muted">Bills</span>
-          <span className="text-[26px] leading-[1.25] font-extrabold tracking-[-0.03em] text-ink">
+          <span className="text-[26px] leading-tight font-extrabold tracking-[-0.03em] text-ink">
             {kpiBills}
           </span>
           <span className="text-[13px] font-semibold text-muted">
@@ -503,7 +503,7 @@ export function OwnerDashboard() {
           className="flex flex-col gap-0.5 rounded-[20px] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)] transition-colors hover:bg-surface"
         >
           <span className="font-semibold text-muted">Old phones bought</span>
-          <span className="text-[26px] leading-[1.25] font-extrabold tracking-[-0.03em] text-ink">
+          <span className="text-[26px] leading-tight font-extrabold tracking-[-0.03em] text-ink">
             {oldPhonesBought}
           </span>
           <span className="text-[13px] font-semibold text-muted">
@@ -516,7 +516,7 @@ export function OwnerDashboard() {
           className="flex flex-col gap-0.5 rounded-[20px] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)] transition-colors hover:bg-surface"
         >
           <span className="font-semibold text-muted">Stock value</span>
-          <span className="text-[26px] leading-[1.25] font-extrabold tracking-[-0.03em] text-ink">
+          <span className="text-[26px] leading-tight font-extrabold tracking-[-0.03em] text-ink">
             ₹0
           </span>
           <span className="text-[13px] font-semibold text-muted">{totalPhonesCount} phones</span>
@@ -542,7 +542,7 @@ export function OwnerDashboard() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[620px] border-separate border-spacing-0 text-sm">
+              <table className="w-full min-w-155 border-separate border-spacing-0 text-sm">
                 <thead>
                   <tr>
                     <th
@@ -760,7 +760,7 @@ export function OwnerDashboard() {
             <div className="flex flex-col">
               <Link
                 to="/discounts"
-                className="flex min-h-[58px] items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface"
+                className="flex min-h-14.5 items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface"
               >
                 <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary">
                   <Tag size={18} aria-hidden="true" />
@@ -783,7 +783,7 @@ export function OwnerDashboard() {
 
               <Link
                 to="/old-phones"
-                className="flex min-h-[58px] items-center gap-3 border-t border-[#F0EFF5] px-5 py-2.75 transition-colors hover:bg-surface"
+                className="flex min-h-14.5 items-center gap-3 border-t border-[#F0EFF5] px-5 py-2.75 transition-colors hover:bg-surface"
               >
                 <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[#FFF1DE] text-[#964C00]">
                   <ArrowLeftRight size={18} aria-hidden="true" />
@@ -810,7 +810,7 @@ export function OwnerDashboard() {
             <div className="flex flex-col">
               <Link
                 to="/tasks"
-                className="flex min-h-[58px] items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface"
+                className="flex min-h-14.5 items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface"
               >
                 <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[#F1F0F7] text-ink">
                   <ListChecks size={18} aria-hidden="true" />
@@ -826,7 +826,7 @@ export function OwnerDashboard() {
 
               <Link
                 to="/leads"
-                className="flex min-h-[58px] items-center gap-3 border-t border-[#F0EFF5] px-5 py-2.75 transition-colors hover:bg-surface"
+                className="flex min-h-14.5 items-center gap-3 border-t border-[#F0EFF5] px-5 py-2.75 transition-colors hover:bg-surface"
               >
                 <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-danger-soft text-danger">
                   <Flame size={18} aria-hidden="true" />
@@ -842,7 +842,7 @@ export function OwnerDashboard() {
 
               <Link
                 to="/stock"
-                className="flex min-h-[58px] items-center gap-3 border-t border-[#F0EFF5] px-5 py-2.75 transition-colors hover:bg-surface"
+                className="flex min-h-14.5 items-center gap-3 border-t border-[#F0EFF5] px-5 py-2.75 transition-colors hover:bg-surface"
               >
                 <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[#FFF1DE] text-[#964C00]">
                   <AlertTriangle size={18} aria-hidden="true" />
