@@ -6,6 +6,13 @@ import { EnterCodePage } from '@/auth/EnterCodePage'
 import { ForgotPasswordpage } from '@/auth/ForgotPasswordpage'
 import { LoginPage } from '@/auth/LoginPage'
 import { Setnewpass } from '@/auth/Setnewpass'
+import AddmanyBills from '@/Bills/AddmanyBills'
+import BillDetails from '@/Bills/BillDetails'
+import BillsList from '@/Bills/BillsList'
+import Newbill1Customer from '@/Bills/Newbill1_Customer'
+import Newbill2Items from '@/Bills/Newbill2_Items'
+import Newbill3Payment from '@/Bills/Newbill3_Payment'
+import PrintableBill from '@/Bills/PrintableBill'
 import { ManagerDashboard } from '@/Dashboards/ManagerDashboard'
 import { NotificationsPage } from '@/Dashboards/NotificationsPage'
 import { OwnerDashboard } from '@/Dashboards/OwnerDashboard'
@@ -62,11 +69,22 @@ export const router = createBrowserRouter([
       { path: '/quick-actions', element: <QuickActionPage /> },
       { path: '/search', element: <SearchEverythingPage /> },
       { path: '/notifications', element: <NotificationsPage /> },
+      { path: '/bills', element: <BillsList /> },
+      { path: '/bills/bulk', element: <AddmanyBills /> },
+      { path: '/bills/:id', element: <BillDetails /> },
+      { path: '/sales', element: <BillsList /> },
+      { path: '/sales/bulk', element: <AddmanyBills /> },
+      { path: '/sales/new', element: <Newbill1Customer /> },
+      { path: '/sales/items', element: <Newbill2Items /> },
+      { path: '/sales/payment', element: <Newbill3Payment /> },
+      { path: '/sales/:id', element: <BillDetails /> },
     ],
   },
   {
     element: <AppLayout />,
     children: [
+      { path: '/sales/:id/print', element: <PrintableBill /> },
+      { path: '/bills/:id/print', element: <PrintableBill /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
