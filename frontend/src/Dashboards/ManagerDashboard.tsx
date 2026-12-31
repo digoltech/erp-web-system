@@ -426,7 +426,7 @@ export function ManagerDashboard() {
                       bar.isToday
                         ? bar.revenue > 0
                           ? 'bg-primary'
-                          : 'bg-[color-mix(in_srgb,#5B4BFF_20%,white)]'
+                          : 'bg-primary/20'
                         : 'bg-[#DAD7E8]'
                     }`}
                     style={{ height: `${bar.heightPx > 0 ? bar.heightPx : 6}px` }}
@@ -549,7 +549,7 @@ export function ManagerDashboard() {
                       idx > 0 ? 'border-t border-[#F0EFF5]' : ''
                     }`}
                   >
-                    <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary">
+                    <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                       <Tag size={18} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -561,7 +561,7 @@ export function ManagerDashboard() {
                     <span
                       className={`inline-flex h-6 items-center rounded-xl px-2.5 text-[12.5px] font-bold whitespace-nowrap ${
                         item.age === 'New'
-                          ? 'bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary'
+                          ? 'bg-primary/10 text-primary'
                           : 'bg-[#F1F0F7] text-[#5F5C74]'
                       }`}
                     >
