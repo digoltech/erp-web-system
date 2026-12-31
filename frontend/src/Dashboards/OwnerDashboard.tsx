@@ -601,7 +601,7 @@ export function OwnerDashboard() {
                           className="border-t border-[#F0EFF5] py-2.75 pr-3 pl-5 text-left font-medium"
                         >
                           <span className="flex min-w-0 items-center gap-3">
-                            <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary">
+                            <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                               <Store size={18} aria-hidden="true" />
                             </span>
                             <span className="min-w-0 flex-1">
@@ -630,7 +630,7 @@ export function OwnerDashboard() {
                           {row.oldPhones}
                         </td>
                         <td className="border-t border-[#F0EFF5] py-2.75 pr-5 pl-3 text-right">
-                          <span className="inline-flex h-6 items-center rounded-xl bg-[color-mix(in_srgb,#5B4BFF_10%,white)] px-2.5 text-[12.5px] font-bold text-primary">
+                          <span className="inline-flex h-6 items-center rounded-xl bg-primary/10 px-2.5 text-[12.5px] font-bold text-primary">
                             {row.waiting}
                           </span>
                         </td>
@@ -752,7 +752,7 @@ export function OwnerDashboard() {
               <h2 className="text-base leading-[1.35] font-bold tracking-[-0.015em] text-ink">
                 Waiting approval
               </h2>
-              <span className="inline-flex h-6 items-center rounded-xl bg-[color-mix(in_srgb,#5B4BFF_10%,white)] px-2.5 text-[12.5px] font-bold text-primary">
+              <span className="inline-flex h-6 items-center rounded-xl bg-primary/10 px-2.5 text-[12.5px] font-bold text-primary">
                 {pendingDiscountsCount}
               </span>
             </div>
@@ -762,7 +762,7 @@ export function OwnerDashboard() {
                 to="/discounts"
                 className="flex min-h-14.5 items-center gap-3 px-5 py-2.75 transition-colors hover:bg-surface"
               >
-                <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary">
+                <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Tag size={18} aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">

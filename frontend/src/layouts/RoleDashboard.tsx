@@ -29,11 +29,22 @@ function dashboardPathForRole(role: string | null): string | null {
   return null
 }
 
-export function RoleDashboard({ role, children }: { role: DashboardRole; children: ReactNode }) {
+export function RoleDashboard({
+  role,
+  roles,
+  children,
+}: {
+  role?: DashboardRole
+  roles?: DashboardRole[]
+  children: ReactNode
+}) {
   const session = readStoredSession()
   const assignedHome = dashboardPathForRole(session.role)
 
   if (!session.hasToken || !assignedHome) return <Navigate to="/login" replace />
-  if (session.role !== role) return <Navigate to={assignedHome} replace />
+  const allowed = roles ?? (role ? [role] : [])
+  if (!allowed.includes(session.role as DashboardRole)) {
+    return <Navigate to={assignedHome} replace />
+  }
   return children
 }
