@@ -214,9 +214,7 @@ export function DashboardLayout() {
           title="Home"
           className={({ isActive }) =>
             `flex h-10.5 items-center justify-center gap-2.75 rounded-xl font-semibold transition-colors lg:h-9 lg:justify-start lg:px-3 ${
-              isActive
-                ? 'bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary'
-                : 'text-body hover:bg-[#F6F5FA]'
+              isActive ? 'bg-primary/10 text-primary' : 'text-body hover:bg-[#F6F5FA]'
             }`
           }
         >
@@ -239,9 +237,7 @@ export function DashboardLayout() {
                   title={item.label}
                   className={({ isActive }) =>
                     `flex h-10.5 items-center justify-center gap-2.75 rounded-xl font-semibold transition-colors lg:h-9 lg:justify-start lg:px-3 ${
-                      isActive
-                        ? 'bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary'
-                        : 'text-body hover:bg-[#F6F5FA]'
+                      isActive ? 'bg-primary/10 text-primary' : 'text-body hover:bg-[#F6F5FA]'
                     }`
                   }
                 >
@@ -309,7 +305,7 @@ export function DashboardLayout() {
             </Link>
 
             <Link to="/profile" className="ml-1.5 hidden items-center gap-2.5 md:flex">
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-[13px] font-bold text-primary">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[13px] font-bold text-primary">
                 {meta.userInitials}
               </span>
               <span className="hidden min-w-0 flex-col lg:flex">
