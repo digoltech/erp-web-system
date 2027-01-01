@@ -104,7 +104,7 @@ interface StatCardProps {
 }
 
 const TONE_CLASSES: Record<QuickAction['tone'], string> = {
-  primary: 'bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary',
+  primary: 'bg-primary/10 text-primary',
   warning: 'bg-[#FFF1DE] text-[#964C00]',
   success: 'bg-success-soft text-success',
   neutral: 'bg-[#F1F0F7] text-ink',
@@ -392,9 +392,8 @@ export function QuickActionPage() {
   }, [token, user])
 
   const pendingDiscounts = useMemo(
-    () => discountRequests.filter(
-      (item) => item.status === 'PENDING' || item.status === 'MODIFIED',
-    ),
+    () =>
+      discountRequests.filter((item) => item.status === 'PENDING' || item.status === 'MODIFIED'),
     [discountRequests],
   )
 
@@ -574,11 +573,7 @@ export function QuickActionPage() {
                     {action.description}
                   </span>
                 </span>
-                <ChevronRight
-                  size={15}
-                  className="shrink-0 text-[#A9A6B8]"
-                  aria-hidden="true"
-                />
+                <ChevronRight size={15} className="shrink-0 text-[#A9A6B8]" aria-hidden="true" />
               </Link>
             ))}
           </div>
@@ -627,9 +622,7 @@ export function QuickActionPage() {
                         {item.subtitle}
                       </span>
                     </span>
-                    <span className="shrink-0 text-[12.5px] font-bold text-muted">
-                      {item.meta}
-                    </span>
+                    <span className="shrink-0 text-[12.5px] font-bold text-muted">{item.meta}</span>
                     <ChevronRight
                       size={15}
                       className="shrink-0 text-[#A9A6B8]"
@@ -660,7 +653,7 @@ export function QuickActionPage() {
                   <tr>
                     <th
                       scope="col"
-                      className="w-[34%] bg-surface py-2.5 pl-5 pr-3 text-left text-[13px] font-semibold whitespace-nowrap text-muted"
+                      className="w-[34%] bg-surface py-2.5 pr-3 pl-5 text-left text-[13px] font-semibold whitespace-nowrap text-muted"
                     >
                       Customer
                     </th>
@@ -711,7 +704,7 @@ export function QuickActionPage() {
                       <tr key={sale.id}>
                         <td className="px-3 py-2.5 pl-5">
                           <div className="flex min-w-0 items-center gap-3">
-                            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-[12.5px] font-bold text-primary">
+                            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-[12.5px] font-bold text-primary">
                               {getInitials(sale.customer.name)}
                             </span>
                             <span className="min-w-0">
@@ -763,9 +756,7 @@ export function QuickActionPage() {
               value={loading ? '…' : String(pendingDiscounts.length)}
               subtitle={pendingDiscounts.length > 0 ? 'Waiting for review' : 'None waiting'}
               to="/discounts"
-              subtitleClassName={
-                pendingDiscounts.length > 0 ? 'text-[#964C00]' : 'text-muted'
-              }
+              subtitleClassName={pendingDiscounts.length > 0 ? 'text-[#964C00]' : 'text-muted'}
             />
             <StatCard
               label="Old phones in stock"
@@ -804,7 +795,7 @@ export function QuickActionPage() {
                       index > 0 ? 'border-t border-[#F0EFF5]' : ''
                     }`}
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
                       <Phone size={18} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">

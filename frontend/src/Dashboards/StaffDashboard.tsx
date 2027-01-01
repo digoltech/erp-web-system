@@ -69,7 +69,7 @@ export function StaffDashboard() {
           to="/sales/new"
           className="flex min-h-17.5 items-center gap-3 rounded-[20px] bg-white px-4 shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)] transition-colors hover:bg-surface"
         >
-          <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary">
+          <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <ReceiptText size={18} aria-hidden="true" />
           </span>
           <span>
@@ -93,7 +93,7 @@ export function StaffDashboard() {
           to="/discounts/new"
           className="flex min-h-17.5 items-center gap-3 rounded-[20px] bg-white px-4 shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)] transition-colors hover:bg-surface"
         >
-          <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary">
+          <span className="inline-flex size-9.5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Tag size={18} aria-hidden="true" />
           </span>
           <span>

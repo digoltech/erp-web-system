@@ -28,7 +28,20 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
   const data = await response.json().catch(() => null)
 
   if (!response.ok) {
-    throw new ApiError(response.status, data?.message ?? response.statusText)
+    const detail = Array.isArray(data?.errors)
+      ? data.errors
+          .map((item: { path?: unknown; message?: unknown }) =>
+            typeof item === 'string'
+              ? item
+              : [Array.isArray(item?.path) ? item.path.join('.') : item?.path, item?.message]
+                  .filter(Boolean)
+                  .join(': '),
+          )
+          .filter(Boolean)
+          .join(', ')
+      : ''
+    const baseMessage = data?.message ?? response.statusText
+    throw new ApiError(response.status, detail ? `${baseMessage} (${detail})` : baseMessage)
   }
 
   return data as T

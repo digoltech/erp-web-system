@@ -1,12 +1,4 @@
-import {
-  ArrowLeftRight,
-  Bell,
-  Plus,
-  ReceiptText,
-  Search,
-  Tag,
-  UserPlus,
-} from 'lucide-react'
+import { ArrowLeftRight, Bell, Plus, ReceiptText, Search, Tag, UserPlus } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useOutletContext } from 'react-router'
 
@@ -176,23 +168,19 @@ function NotificationRow({
   return (
     <div
       className={`flex min-h-14.5 items-start gap-3 px-5 py-2.75 transition-colors hover:bg-surface ${
-        item.read ? '' : 'bg-[color-mix(in_srgb,#5B4BFF_4%,white)]'
+        item.read ? '' : 'bg-primary/5'
       }`}
     >
       <span
         className={`mt-0.5 inline-flex size-9.5 shrink-0 items-center justify-center rounded-full ${
-          item.read
-            ? 'bg-[#F1F0F7] text-[#6B6880]'
-            : 'bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary'
+          item.read ? 'bg-[#F1F0F7] text-[#6B6880]' : 'bg-primary/10 text-primary'
         }`}
       >
         <Bell size={18} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold text-ink">{item.title}</span>
-        <span className="block truncate text-[13px] font-medium text-muted">
-          {item.message}
-        </span>
+        <span className="block truncate text-[13px] font-medium text-muted">{item.message}</span>
       </span>
       <span className="shrink-0 text-[12.5px] font-bold text-muted">
         {formatRelativeAge(item.createdAt)}
@@ -295,9 +283,8 @@ export function NotificationsPage() {
   }, [token, user])
 
   const pendingDiscounts = useMemo(
-    () => discountRequests.filter(
-      (item) => item.status === 'PENDING' || item.status === 'MODIFIED',
-    ),
+    () =>
+      discountRequests.filter((item) => item.status === 'PENDING' || item.status === 'MODIFIED'),
     [discountRequests],
   )
 
@@ -315,9 +302,7 @@ export function NotificationsPage() {
           method: 'PATCH',
           token,
         })
-        setNotifications((prev) =>
-          prev.map((n) => (n.id === id ? { ...n, read: true } : n)),
-        )
+        setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))
         setUnreadCount((prev) => Math.max(0, prev - 1))
       } catch {
         // ignore
@@ -432,17 +417,41 @@ export function NotificationsPage() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: 'New bill', description: 'Sell a phone or accessory', to: '/sales/new', icon: ReceiptText, tone: 'primary' as const },
-            { label: 'Buy old phone', description: 'Take a phone from customer', to: '/old-phones/add', icon: ArrowLeftRight, tone: 'warning' as const },
-            { label: 'Ask discount', description: 'Send to manager', to: '/discounts', icon: Tag, tone: 'neutral' as const },
-            { label: 'Add lead', description: 'Customer may buy later', to: '/leads/add', icon: UserPlus, tone: 'success' as const },
+            {
+              label: 'New bill',
+              description: 'Sell a phone or accessory',
+              to: '/sales/new',
+              icon: ReceiptText,
+              tone: 'primary' as const,
+            },
+            {
+              label: 'Buy old phone',
+              description: 'Take a phone from customer',
+              to: '/old-phones/add',
+              icon: ArrowLeftRight,
+              tone: 'warning' as const,
+            },
+            {
+              label: 'Ask discount',
+              description: 'Send to manager',
+              to: '/discounts',
+              icon: Tag,
+              tone: 'neutral' as const,
+            },
+            {
+              label: 'Add lead',
+              description: 'Customer may buy later',
+              to: '/leads/add',
+              icon: UserPlus,
+              tone: 'success' as const,
+            },
           ].map((action) => (
             <Link
               key={action.to}
               to={action.to}
               className="flex min-h-24 items-center gap-3.5 rounded-[20px] border border-line bg-surface p-4 transition-colors hover:bg-white hover:shadow-[0_1px_2px_rgba(30,20,90,0.05),0_8px_24px_rgba(30,20,90,0.045)]"
             >
-              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary">
+              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <action.icon size={19} aria-hidden="true" />
               </span>
               <span className="min-w-0">
@@ -493,12 +502,12 @@ export function NotificationsPage() {
             onClick={() => setTab('all')}
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
               tab === 'all'
-                ? 'border-primary bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary'
+                ? 'border-primary bg-primary/10 text-primary'
                 : 'border-transparent bg-[#F1F0F7] text-[#6B6880] hover:bg-[#E9E7F2]'
             }`}
           >
             All
-            <span className="ml-1 min-w-[18px] h-4.5 shrink-0 rounded-[9px] bg-[#F1F0F7] px-1.5 text-[10px] font-bold text-muted">
+            <span className="ml-1 h-4.5 min-w-[18px] shrink-0 rounded-[9px] bg-[#F1F0F7] px-1.5 text-[10px] font-bold text-muted">
               {notifications.length}
             </span>
           </button>
@@ -507,12 +516,12 @@ export function NotificationsPage() {
             onClick={() => setTab('unread')}
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
               tab === 'unread'
-                ? 'border-primary bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary'
+                ? 'border-primary bg-primary/10 text-primary'
                 : 'border-transparent bg-[#F1F0F7] text-[#6B6880] hover:bg-[#E9E7F2]'
             }`}
           >
             Unread
-            <span className="ml-1 min-w-[18px] h-4.5 shrink-0 rounded-[9px] bg-[#F1F0F7] px-1.5 text-[10px] font-bold text-muted">
+            <span className="ml-1 h-4.5 min-w-[18px] shrink-0 rounded-[9px] bg-[#F1F0F7] px-1.5 text-[10px] font-bold text-muted">
               {unreadCount}
             </span>
           </button>
@@ -533,10 +542,7 @@ export function NotificationsPage() {
                 </div>
                 <div className="flex flex-col">
                   {todayNotifications.map((item, index) => (
-                    <div
-                      key={item.id}
-                      className={index > 0 ? 'border-t border-[#F0EFF5]' : ''}
-                    >
+                    <div key={item.id} className={index > 0 ? 'border-t border-[#F0EFF5]' : ''}>
                       <NotificationRow item={item} onMarkRead={handleMarkRead} />
                     </div>
                   ))}
@@ -550,10 +556,7 @@ export function NotificationsPage() {
                 </div>
                 <div className="flex flex-col">
                   {yesterdayNotifications.map((item, index) => (
-                    <div
-                      key={item.id}
-                      className={index > 0 ? 'border-t border-[#F0EFF5]' : ''}
-                    >
+                    <div key={item.id} className={index > 0 ? 'border-t border-[#F0EFF5]' : ''}>
                       <NotificationRow item={item} onMarkRead={handleMarkRead} />
                     </div>
                   ))}
@@ -567,10 +570,7 @@ export function NotificationsPage() {
                 </div>
                 <div className="flex flex-col">
                   {olderNotifications.map((item, index) => (
-                    <div
-                      key={item.id}
-                      className={index > 0 ? 'border-t border-[#F0EFF5]' : ''}
-                    >
+                    <div key={item.id} className={index > 0 ? 'border-t border-[#F0EFF5]' : ''}>
                       <NotificationRow item={item} onMarkRead={handleMarkRead} />
                     </div>
                   ))}

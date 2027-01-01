@@ -49,7 +49,7 @@ interface SearchResults {
 }
 
 const TONE_CLASSES: Record<SearchItem['tone'], string> = {
-  primary: 'bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary',
+  primary: 'bg-primary/10 text-primary',
   warning: 'bg-[#FFF1DE] text-[#964C00]',
   success: 'bg-success-soft text-success',
   neutral: 'bg-[#F1F0F7] text-ink',
@@ -145,13 +145,17 @@ function normalizeList(response: unknown): ListResult {
   const r = response as Record<string, unknown> | null
   if (!r || typeof r !== 'object') return { items: [], total: 0 }
   if (Array.isArray(r)) return { items: r, total: r.length }
-  const items =
-    Array.isArray(r.data) ? r.data :
-    Array.isArray(r.newPhones) ? r.newPhones :
-    Array.isArray(r.oldPhones) ? r.oldPhones :
-    Array.isArray(r.sales) ? r.sales :
-    Array.isArray(r.customers) ? r.customers :
-    []
+  const items = Array.isArray(r.data)
+    ? r.data
+    : Array.isArray(r.newPhones)
+      ? r.newPhones
+      : Array.isArray(r.oldPhones)
+        ? r.oldPhones
+        : Array.isArray(r.sales)
+          ? r.sales
+          : Array.isArray(r.customers)
+            ? r.customers
+            : []
   const total = Number(
     (r.pagination as { total?: number } | undefined)?.total ??
       (r as { total?: number }).total ??
@@ -160,7 +164,11 @@ function normalizeList(response: unknown): ListResult {
   return { items, total }
 }
 
-function searchEndpoint(kind: SearchItem['kind'], query: string, storeParams: URLSearchParams): string {
+function searchEndpoint(
+  kind: SearchItem['kind'],
+  query: string,
+  storeParams: URLSearchParams,
+): string {
   const base = {
     customer: '/customers',
     sale: '/sales',
@@ -194,16 +202,10 @@ function ResultItem({ item }: { item: SearchItem }) {
       )}
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold text-ink">{item.title}</span>
-        <span className="block truncate text-[13px] font-medium text-muted">
-          {item.subtitle}
-        </span>
+        <span className="block truncate text-[13px] font-medium text-muted">{item.subtitle}</span>
       </span>
       <span className="shrink-0 text-[12.5px] font-bold text-muted">{item.meta}</span>
-      <ChevronRight
-        size={15}
-        className="shrink-0 text-[#A9A6B8]"
-        aria-hidden="true"
-      />
+      <ChevronRight size={15} className="shrink-0 text-[#A9A6B8]" aria-hidden="true" />
     </Link>
   )
 }
@@ -231,18 +233,11 @@ function SectionHeader({ label, count, to }: { label: string; count: number; to:
   return (
     <div className="flex items-baseline justify-between gap-2 px-1 pb-2.5">
       <div>
-        <h2 className="text-base leading-[1.35] font-bold tracking-[-0.015em] text-ink">
-          {label}
-        </h2>
-        <span className="ml-1.5 text-[12px] font-medium text-muted">
-          ({count})
-        </span>
+        <h2 className="text-base leading-[1.35] font-bold tracking-[-0.015em] text-ink">{label}</h2>
+        <span className="ml-1.5 text-[12px] font-medium text-muted">({count})</span>
       </div>
       {count > 0 && (
-        <Link
-          to={to}
-          className="font-semibold whitespace-nowrap text-primary hover:underline"
-        >
+        <Link to={to} className="font-semibold whitespace-nowrap text-primary hover:underline">
           View all
         </Link>
       )}
@@ -366,9 +361,7 @@ export function SearchEverythingPage() {
 
     const kinds: SearchItem['kind'][] = ['customer', 'sale', 'new-phone', 'old-phone']
     const settled = await Promise.allSettled(
-      kinds.map((kind) =>
-        api<unknown>(searchEndpoint(kind, trimmed, storeParams), { token })
-      )
+      kinds.map((kind) => api<unknown>(searchEndpoint(kind, trimmed, storeParams), { token })),
     )
 
     const next: SearchResults = {
@@ -440,10 +433,14 @@ export function SearchEverythingPage() {
     if (!results) return []
     const convert = (list: unknown[], kind: SearchItem['kind']): SearchItem[] => {
       switch (kind) {
-        case 'customer': return list.map(customerItem)
-        case 'sale': return list.map(saleItem)
-        case 'new-phone': return list.map(newPhoneItem)
-        case 'old-phone': return list.map(oldPhoneItem)
+        case 'customer':
+          return list.map(customerItem)
+        case 'sale':
+          return list.map(saleItem)
+        case 'new-phone':
+          return list.map(newPhoneItem)
+        case 'old-phone':
+          return list.map(oldPhoneItem)
       }
     }
 
@@ -456,11 +453,14 @@ export function SearchEverythingPage() {
       ]
     }
     return convert(
-      tab === 'customer' ? results.customers.items :
-      tab === 'sale' ? results.sales.items :
-      tab === 'new-phone' ? results.newPhones.items :
-      results.oldPhones.items,
-      tab
+      tab === 'customer'
+        ? results.customers.items
+        : tab === 'sale'
+          ? results.sales.items
+          : tab === 'new-phone'
+            ? results.newPhones.items
+            : results.oldPhones.items,
+      tab,
     )
   }, [results, tab])
 
@@ -540,7 +540,7 @@ export function SearchEverythingPage() {
           <div className="relative">
             <Search
               size={17}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 shrink-0 text-[#A9A6B8]"
+              className="absolute top-1/2 left-3.5 shrink-0 -translate-y-1/2 text-[#A9A6B8]"
               aria-hidden="true"
             />
             <input
@@ -553,19 +553,19 @@ export function SearchEverythingPage() {
               onKeyDown={(event) => {
                 if (event.key === 'Escape') clearQuery()
               }}
-              className="w-full h-11 pl-10 pr-9 rounded-[22px] border border-line bg-[#F3F2F8] px-3 text-sm text-ink outline-none placeholder:text-[#77748B] focus:border-primary focus:bg-white transition-colors"
+              className="h-11 w-full rounded-[22px] border border-line bg-[#F3F2F8] px-3 pr-9 pl-10 text-sm text-ink transition-colors outline-none placeholder:text-[#77748B] focus:border-primary focus:bg-white"
             />
             {query && (
               <button
                 type="button"
                 onClick={clearQuery}
-                className="absolute right-3 top-1/2 -translate-y-1/2 shrink-0 text-[#A9A6B8] hover:text-ink"
+                className="absolute top-1/2 right-3 shrink-0 -translate-y-1/2 text-[#A9A6B8] hover:text-ink"
                 aria-label="Clear search"
               >
                 <X size={16} aria-hidden="true" />
               </button>
             )}
-            <kbd className="absolute right-9 top-1/2 -translate-y-1/2 shrink-0 rounded-[7px] bg-[#F1F0F7] px-1.75 py-0.5 text-[11px] font-semibold whitespace-nowrap text-muted hidden sm:inline">
+            <kbd className="absolute top-1/2 right-9 hidden shrink-0 -translate-y-1/2 rounded-[7px] bg-[#F1F0F7] px-1.75 py-0.5 text-[11px] font-semibold whitespace-nowrap text-muted sm:inline">
               Esc
             </kbd>
           </div>
@@ -581,12 +581,12 @@ export function SearchEverythingPage() {
               tabItem.key === 'all'
                 ? totalCount
                 : tabItem.key === 'customer'
-                  ? results?.customers.total ?? 0
+                  ? (results?.customers.total ?? 0)
                   : tabItem.key === 'sale'
-                    ? results?.sales.total ?? 0
+                    ? (results?.sales.total ?? 0)
                     : tabItem.key === 'new-phone'
-                      ? results?.newPhones.total ?? 0
-                      : results?.oldPhones.total ?? 0
+                      ? (results?.newPhones.total ?? 0)
+                      : (results?.oldPhones.total ?? 0)
             const Icon = tabItem.icon
             return (
               <button
@@ -595,14 +595,14 @@ export function SearchEverythingPage() {
                 onClick={() => setTab(tabItem.key)}
                 className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
                   active
-                    ? 'border-primary bg-[color-mix(in_srgb,#5B4BFF_10%,white)] text-primary shadow-[0_1px_2px_color-mix(in_srgb,#5B4BFF_30%,transparent)]'
+                    ? 'border-primary bg-primary/10 text-primary shadow-[0_1px_2px_color-mix(in_srgb,#5B4BFF_30%,transparent)]'
                     : 'border-transparent bg-[#F1F0F7] text-[#6B6880] hover:bg-[#E9E7F2]'
                 }`}
               >
                 <Icon size={15} aria-hidden="true" />
                 <span className="whitespace-nowrap">{tabItem.label}</span>
                 {count > 0 && (
-                  <span className="ml-1 min-w-[18px] h-4.5 shrink-0 rounded-[9px] bg-[#F1F0F7] px-1.5 text-[10px] font-bold text-muted">
+                  <span className="ml-1 h-4.5 min-w-[18px] shrink-0 rounded-[9px] bg-[#F1F0F7] px-1.5 text-[10px] font-bold text-muted">
                     {count}
                   </span>
                 )}
@@ -664,11 +664,7 @@ export function SearchEverythingPage() {
                   )}
                   {results.sales.items.length > 0 && (
                     <>
-                      <SectionHeader
-                        label="Bills"
-                        count={results.sales.total}
-                        to="/sales"
-                      />
+                      <SectionHeader label="Bills" count={results.sales.total} to="/sales" />
                       <div className="flex flex-col space-y-1">
                         {results.sales.items.slice(0, 4).map((item, index) => (
                           <ResultItem key={`sale-${index}`} item={saleItem(item)} />

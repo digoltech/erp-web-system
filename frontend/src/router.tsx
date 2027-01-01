@@ -25,6 +25,9 @@ import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { RoleDashboard } from '@/layouts/RoleDashboard'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { AddEditPhonePage } from '@/stock-accessories/AddEditPhonePage'
+import { PhoneDetailsPage } from '@/stock-accessories/PhoneDetailsPage'
+import { StockPage } from '@/stock-accessories/StockPage'
 
 export const router = createBrowserRouter([
   {
@@ -63,6 +66,38 @@ export const router = createBrowserRouter([
         element: (
           <RoleDashboard role="EMPLOYEE">
             <StaffDashboard />
+          </RoleDashboard>
+        ),
+      },
+      {
+        path: '/stock',
+        element: (
+          <RoleDashboard roles={['ADMIN', 'STORE_MANAGER', 'EMPLOYEE']}>
+            <StockPage />
+          </RoleDashboard>
+        ),
+      },
+      {
+        path: '/stock/add',
+        element: (
+          <RoleDashboard roles={['ADMIN', 'STORE_MANAGER', 'EMPLOYEE']}>
+            <AddEditPhonePage />
+          </RoleDashboard>
+        ),
+      },
+      {
+        path: '/stock/:id',
+        element: (
+          <RoleDashboard roles={['ADMIN', 'STORE_MANAGER', 'EMPLOYEE']}>
+            <PhoneDetailsPage />
+          </RoleDashboard>
+        ),
+      },
+      {
+        path: '/stock/:id/edit',
+        element: (
+          <RoleDashboard roles={['ADMIN', 'STORE_MANAGER', 'EMPLOYEE']}>
+            <AddEditPhonePage />
           </RoleDashboard>
         ),
       },
