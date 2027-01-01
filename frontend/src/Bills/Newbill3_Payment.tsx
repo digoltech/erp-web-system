@@ -85,10 +85,7 @@ export default function Newbill3Payment() {
   const items = useMemo(() => locationState.items ?? [], [locationState.items])
   const discountAmount = locationState.discountAmount ?? 0
 
-  const subtotal = useMemo(
-    () => items.reduce((sum, item) => sum + item.price, 0),
-    [items],
-  )
+  const subtotal = useMemo(() => items.reduce((sum, item) => sum + item.price, 0), [items])
   const total = locationState.total ?? Math.max(0, subtotal - discountAmount)
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('UPI')
@@ -102,13 +99,30 @@ export default function Newbill3Payment() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [createdBillNumber, setCreatedBillNumber] = useState<string | null>(null)
+  const [createdSaleId, setCreatedSaleId] = useState<number | undefined>(undefined)
 
-  const generateBillNumber = () => {
-    const suffix = String(Math.floor(1000 + Math.random() * 9000))
-    return `#TT-2412-${suffix}`
+  const getNextSequentialNumber = () => {
+    const year = new Date().getFullYear()
+    const prefix = `BL-${year}-`
+    try {
+      const existingRaw = window.localStorage.getItem('talktime.createdBills')
+      const existing = existingRaw ? (JSON.parse(existingRaw) as Array<{ billNo?: string }>) : []
+      let maxSeq = 0
+      if (Array.isArray(existing)) {
+        for (const row of existing) {
+          if (typeof row?.billNo === 'string' && row.billNo.startsWith(prefix)) {
+            const num = Number.parseInt(row.billNo.slice(prefix.length), 10)
+            if (Number.isFinite(num) && num > maxSeq) maxSeq = num
+          }
+        }
+      }
+      return `${prefix}${String(maxSeq + 1).padStart(4, '0')}`
+    } catch {
+      return `${prefix}0001`
+    }
   }
 
-  const persistCreatedBill = (billNo: string) => {
+  const persistCreatedBill = (billNo: string, realSaleId?: number) => {
     try {
       const existingRaw = window.localStorage.getItem('talktime.createdBills')
       const existing = existingRaw ? (JSON.parse(existingRaw) as unknown[]) : []
@@ -120,7 +134,7 @@ export default function Newbill3Payment() {
             ? 'OTHER_INVENTORY'
             : 'NEW_PHONE'
       const newEntry = {
-        id: Date.now(),
+        id: realSaleId ?? Date.now(),
         billNo,
         customerName: customer.name || 'Walk-in',
         customerPhone: customer.phoneNumber || 'No number',
@@ -154,18 +168,25 @@ export default function Newbill3Payment() {
     setError(null)
 
     const token = readToken()
-    if (!token || items.length === 0 || !customer.id || items.some((i) => i.key.startsWith('dummy-'))) {
+    if (
+      !token ||
+      items.length === 0 ||
+      !customer.id ||
+      items.some((i) => i.key.startsWith('dummy-'))
+    ) {
       if (printAfterSave) {
         window.print()
       }
-      const billNo = generateBillNumber()
+      const billNo = getNextSequentialNumber()
       persistCreatedBill(billNo)
+      setCreatedSaleId(undefined)
       setCreatedBillNumber(billNo)
       return
     }
 
     setSubmitting(true)
     try {
+      let lastSaleId: number | undefined
       for (const item of items) {
         const endpoint =
           item.category === 'old'
@@ -174,7 +195,7 @@ export default function Newbill3Payment() {
               ? '/sales/other-inventory'
               : '/sales/new-phone'
 
-        await api(endpoint, {
+        const created = await api<{ sale?: { id?: number }; data?: { id?: number } }>(endpoint, {
           method: 'POST',
           token,
           body: {
@@ -186,13 +207,18 @@ export default function Newbill3Payment() {
             upiId: paymentMethod === 'UPI' && upiId.trim() ? upiId.trim() : undefined,
           },
         })
+        lastSaleId = created.sale?.id ?? created.data?.id ?? lastSaleId
       }
 
       if (printAfterSave) {
         window.print()
       }
-      const billNo = generateBillNumber()
-      persistCreatedBill(billNo)
+      const year = new Date().getFullYear()
+      const billNo = lastSaleId
+        ? `BL-${year}-${String(lastSaleId).padStart(4, '0')}`
+        : getNextSequentialNumber()
+      persistCreatedBill(billNo, lastSaleId)
+      setCreatedSaleId(lastSaleId)
       setCreatedBillNumber(billNo)
     } catch (err) {
       if (err instanceof ApiError) {
@@ -210,7 +236,10 @@ export default function Newbill3Payment() {
       {/* Breadcrumb & Header */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-muted">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs font-medium text-muted"
+          >
             <Link to="/bills" className="hover:text-ink">
               Bills
             </Link>
@@ -315,7 +344,10 @@ export default function Newbill3Payment() {
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {paymentMethod === 'UPI' ? (
                 <div>
-                  <label htmlFor="payment-upi-id" className="block text-[13px] font-medium text-muted">
+                  <label
+                    htmlFor="payment-upi-id"
+                    className="block text-[13px] font-medium text-muted"
+                  >
                     UPI ID or mobile (optional)
                   </label>
                   <input
@@ -329,7 +361,10 @@ export default function Newbill3Payment() {
                 </div>
               ) : paymentMethod === 'CARD' ? (
                 <div>
-                  <label htmlFor="payment-card-last4" className="block text-[13px] font-medium text-muted">
+                  <label
+                    htmlFor="payment-card-last4"
+                    className="block text-[13px] font-medium text-muted"
+                  >
                     Card last 4 digits (optional)
                   </label>
                   <input
@@ -345,7 +380,10 @@ export default function Newbill3Payment() {
               ) : null}
 
               <div className={paymentMethod === 'CASH' ? 'sm:col-span-2' : ''}>
-                <label htmlFor="payment-amount-received" className="block text-[13px] font-medium text-muted">
+                <label
+                  htmlFor="payment-amount-received"
+                  className="block text-[13px] font-medium text-muted"
+                >
                   Amount received
                 </label>
                 <div className="relative mt-1.5">
@@ -488,6 +526,7 @@ export default function Newbill3Payment() {
 
       {createdBillNumber ? (
         <BillCreated
+          saleId={createdSaleId}
           billNumber={createdBillNumber}
           customerName={customer.name}
           customerPhone={customer.phoneNumber}
@@ -504,6 +543,8 @@ export default function Newbill3Payment() {
               : undefined
           }
           total={total}
+          discountAmount={discountAmount}
+          paymentMethod={paymentMethod}
           paymentMethodLabel={paymentLabel(paymentMethod)}
         />
       ) : null}

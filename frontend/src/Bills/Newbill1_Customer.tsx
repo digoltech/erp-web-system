@@ -197,7 +197,10 @@ export default function Newbill1Customer() {
         subtitle: record?.phoneNumber ?? trimmedPhone,
       }
       setCustomers((prev) => {
-        const next = [savedCustomer, ...prev.filter((c) => c.id !== customerId && c.phoneNumber !== savedCustomer.phoneNumber)]
+        const next = [
+          savedCustomer,
+          ...prev.filter((c) => c.id !== customerId && c.phoneNumber !== savedCustomer.phoneNumber),
+        ]
         saveRecentCustomers(next)
         return next
       })
@@ -219,14 +222,19 @@ export default function Newbill1Customer() {
       {/* Breadcrumb & Header */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-muted">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs font-medium text-muted"
+          >
             <Link to="/bills" className="hover:text-ink">
               Bills
             </Link>
             <span aria-hidden="true">&gt;</span>
             <span className="text-body">New bill</span>
           </nav>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">New bill</h1>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">
+            New bill
+          </h1>
           <p className="mt-0.5 text-sm text-muted">Bill by Ravi · Main Store</p>
         </div>
 
@@ -344,7 +352,10 @@ export default function Newbill1Customer() {
 
             <div className="mt-4 flex flex-col gap-3.5">
               <div>
-                <label htmlFor="new-customer-mobile" className="block text-[13px] font-semibold text-body">
+                <label
+                  htmlFor="new-customer-mobile"
+                  className="block text-[13px] font-semibold text-body"
+                >
                   Mobile number
                 </label>
                 <input
@@ -358,7 +369,10 @@ export default function Newbill1Customer() {
               </div>
 
               <div>
-                <label htmlFor="new-customer-name" className="block text-[13px] font-semibold text-body">
+                <label
+                  htmlFor="new-customer-name"
+                  className="block text-[13px] font-semibold text-body"
+                >
                   Full name
                 </label>
                 <input
@@ -392,7 +406,9 @@ export default function Newbill1Customer() {
               </div>
             </div>
 
-            {formError ? <p className="mt-3 text-xs font-semibold text-danger">{formError}</p> : null}
+            {formError ? (
+              <p className="mt-3 text-xs font-semibold text-danger">{formError}</p>
+            ) : null}
 
             <button
               type="submit"
@@ -406,7 +422,8 @@ export default function Newbill1Customer() {
           <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-line">
             <h2 className="text-[17px] font-extrabold text-ink">This bill</h2>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
-              Pick a customer first. Their approved discounts, holds and quotes come into the bill by themselves.
+              Pick a customer first. Their approved discounts, holds and quotes come into the bill
+              by themselves.
             </p>
           </div>
         </aside>

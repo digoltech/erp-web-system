@@ -349,10 +349,7 @@ export default function Newbill2Items() {
     [items, cartKeys],
   )
 
-  const subtotal = useMemo(
-    () => cartItems.reduce((sum, item) => sum + item.price, 0),
-    [cartItems],
-  )
+  const subtotal = useMemo(() => cartItems.reduce((sum, item) => sum + item.price, 0), [cartItems])
 
   const total = Math.max(0, subtotal - discountAmount)
 
@@ -382,14 +379,19 @@ export default function Newbill2Items() {
       {/* Breadcrumb & Header */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-muted">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs font-medium text-muted"
+          >
             <Link to="/bills" className="hover:text-ink">
               Bills
             </Link>
             <span aria-hidden="true">&gt;</span>
             <span className="text-body">New bill</span>
           </nav>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">New bill</h1>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-ink md:text-[28px]">
+            New bill
+          </h1>
           <p className="mt-0.5 text-sm text-muted">Bill by Ravi · Main Store</p>
         </div>
 
@@ -537,13 +539,17 @@ export default function Newbill2Items() {
                           </span>
 
                           <div className="min-w-0">
-                            <p className="truncate text-[14.5px] font-bold text-ink">{item.title}</p>
+                            <p className="truncate text-[14.5px] font-bold text-ink">
+                              {item.title}
+                            </p>
                             {item.badge === 'Last 1' ? (
                               <span className="mt-1 inline-block rounded-full bg-[#FFF1DE] px-2.5 py-0.5 text-[11px] font-bold text-[#964C00]">
                                 Last 1
                               </span>
                             ) : (
-                              <p className="mt-0.5 truncate text-[12.5px] text-muted">{item.meta}</p>
+                              <p className="mt-0.5 truncate text-[12.5px] text-muted">
+                                {item.meta}
+                              </p>
                             )}
                           </div>
                         </div>
@@ -599,7 +605,9 @@ export default function Newbill2Items() {
           <h2 className="text-[17px] font-extrabold text-ink">This bill</h2>
 
           {cartItems.length === 0 ? (
-            <p className="mt-3 text-sm text-muted">No items added yet. Select items from the list.</p>
+            <p className="mt-3 text-sm text-muted">
+              No items added yet. Select items from the list.
+            </p>
           ) : (
             <ul className="mt-3.5 flex flex-col gap-3">
               {cartItems.map((item) => (
