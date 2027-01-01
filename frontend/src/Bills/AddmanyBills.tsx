@@ -56,11 +56,7 @@ export default function AddmanyBills() {
   ])
   const [notice, setNotice] = useState<string | null>(null)
 
-  const updateRow = <K extends keyof BulkBillRow>(
-    id: number,
-    field: K,
-    value: BulkBillRow[K],
-  ) => {
+  const updateRow = <K extends keyof BulkBillRow>(id: number, field: K, value: BulkBillRow[K]) => {
     setRows((prev) => prev.map((r) => (r.id === id ? { ...r, [field]: value } : r)))
   }
 
@@ -155,12 +151,24 @@ export default function AddmanyBills() {
         minute: '2-digit',
       })
 
+      const year = new Date().getFullYear()
+      const prefix = `BL-${year}-`
+      let maxSeq = 0
+      if (Array.isArray(existing)) {
+        for (const row of existing as Array<{ billNo?: string }>) {
+          if (typeof row?.billNo === 'string' && row.billNo.startsWith(prefix)) {
+            const num = Number.parseInt(row.billNo.slice(prefix.length), 10)
+            if (Number.isFinite(num) && num > maxSeq) maxSeq = num
+          }
+        }
+      }
+
       const newEntries = readyRows.map((row, index) => {
-        const suffix = String(Math.floor(1000 + Math.random() * 9000))
+        const seq = String(maxSeq + index + 1).padStart(4, '0')
         const qty = Math.max(1, Number(row.qty) || 1)
         return {
           id: Date.now() + index,
-          billNo: `#TT-2412-${suffix}`,
+          billNo: `${prefix}${seq}`,
           customerName: row.customer.trim() || 'Walk-in',
           customerPhone: row.mobile.trim() || 'No number',
           isWalkIn: !row.customer.trim(),
@@ -189,7 +197,10 @@ export default function AddmanyBills() {
       {/* Breadcrumb & Header */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-muted">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs font-medium text-muted"
+          >
             <Link to="/sales" className="hover:text-ink">
               Bills
             </Link>
