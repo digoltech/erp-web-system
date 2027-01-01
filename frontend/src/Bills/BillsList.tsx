@@ -11,6 +11,7 @@ import {
   UserRound,
 } from 'lucide-react'
 
+import { downloadBillsPdf } from '@/Bills/PrintableBill'
 import { api } from '@/lib/api'
 
 type PaymentMethod = 'CASH' | 'UPI' | 'CARD'
@@ -160,6 +161,7 @@ export default function BillsList() {
   const [staffFilter, setStaffFilter] = useState<string>('')
   const [itemFilter, setItemFilter] = useState<string>('')
   const [page, setPage] = useState(1)
+  const [selectedIds, setSelectedIds] = useState<number[]>([])
 
   useEffect(() => {
     const token = readToken()
@@ -173,7 +175,7 @@ export default function BillsList() {
         if (rows.length === 0) return
         const apiBills: BillRow[] = rows.map((sale) => ({
           id: sale.id,
-          billNo: `#TT-2412-${String(sale.id).padStart(4, '0')}`,
+          billNo: `BL-${new Date(sale.createdAt).getFullYear()}-${String(sale.id).padStart(4, '0')}`,
           customerName: sale.customer?.name ?? 'Walk-in',
           customerPhone: sale.customer?.phoneNumber ?? 'No number',
           isWalkIn: !sale.customer?.name,
@@ -188,10 +190,7 @@ export default function BillsList() {
         }))
         const localBills = readCreatedBills()
         const seenBillNos = new Set(apiBills.map((b) => b.billNo))
-        const merged = [
-          ...localBills.filter((b) => !seenBillNos.has(b.billNo)),
-          ...apiBills,
-        ]
+        const merged = [...localBills.filter((b) => !seenBillNos.has(b.billNo)), ...apiBills]
         setBills(merged)
       })
       .catch(() => {
@@ -227,10 +226,7 @@ export default function BillsList() {
 
   const totalPages = Math.max(1, Math.ceil(filteredBills.length / PAGE_SIZE))
   const currentPage = Math.min(page, totalPages)
-  const visibleBills = filteredBills.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE,
-  )
+  const visibleBills = filteredBills.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
 
   const stats = useMemo(() => {
     const activeBills = filteredBills.filter((b) => b.status !== 'CANCELLED')
@@ -249,8 +245,23 @@ export default function BillsList() {
     }
   }, [filteredBills])
 
-  const handleDownloadCsv = () => {
-    const header = ['Bill no.', 'Customer', 'Phone', 'Item', 'Paid by', 'Sold by', 'Time', 'Status', 'Amount']
+  const handleDownloadBills = () => {
+    if (selectedIds.length > 0) {
+      const selected = filteredBills.filter((b) => selectedIds.includes(b.id))
+      downloadBillsPdf(selected, 'selected-bills.pdf')
+      return
+    }
+    const header = [
+      'Bill no.',
+      'Customer',
+      'Phone',
+      'Item',
+      'Paid by',
+      'Sold by',
+      'Time',
+      'Status',
+      'Amount',
+    ]
     const rows = filteredBills.map((b) => [
       b.billNo,
       b.customerName,
@@ -274,6 +285,24 @@ export default function BillsList() {
     URL.revokeObjectURL(url)
   }
 
+  const allVisibleSelected =
+    visibleBills.length > 0 && visibleBills.every((b) => selectedIds.includes(b.id))
+
+  const toggleSelectAllVisible = () => {
+    if (allVisibleSelected) {
+      const visibleSet = new Set(visibleBills.map((b) => b.id))
+      setSelectedIds((prev) => prev.filter((id) => !visibleSet.has(id)))
+    } else {
+      setSelectedIds((prev) => Array.from(new Set([...prev, ...visibleBills.map((b) => b.id)])))
+    }
+  }
+
+  const toggleSelectOne = (id: number) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    )
+  }
+
   return (
     <div className="flex flex-col gap-5">
       {/* Header */}
@@ -294,11 +323,11 @@ export default function BillsList() {
 
           <button
             type="button"
-            onClick={handleDownloadCsv}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-ink shadow-sm ring-1 ring-line transition hover:bg-[#f8f8fb]"
+            onClick={handleDownloadBills}
+            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-ink shadow-sm ring-1 ring-line transition hover:bg-surface"
           >
             <Download size={16} aria-hidden="true" />
-            Download
+            {selectedIds.length > 0 ? `Download PDF (${selectedIds.length})` : 'Download'}
           </button>
 
           <Link
@@ -482,7 +511,16 @@ export default function BillsList() {
           <table className="w-full min-w-[780px] border-collapse text-left">
             <thead>
               <tr className="border-b border-line bg-[#FAF9FD] text-xs font-semibold text-muted">
-                <th className="px-5 py-3.5">Bill no.</th>
+                <th className="w-10 py-3.5 pl-5">
+                  <input
+                    type="checkbox"
+                    checked={allVisibleSelected}
+                    onChange={toggleSelectAllVisible}
+                    aria-label="Select all visible bills"
+                    className="size-4 cursor-pointer accent-primary"
+                  />
+                </th>
+                <th className="px-4 py-3.5">Bill no.</th>
                 <th className="px-4 py-3.5">Customer</th>
                 <th className="px-4 py-3.5">Item</th>
                 <th className="px-4 py-3.5">Paid by</th>
@@ -495,7 +533,7 @@ export default function BillsList() {
             <tbody className="divide-y divide-line text-sm">
               {visibleBills.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-5 py-12 text-center text-sm text-muted">
+                  <td colSpan={8} className="px-5 py-12 text-center text-sm text-muted">
                     {bills.length === 0
                       ? 'No bills yet. Click "+ New bill" to create your first bill.'
                       : 'No bills match the current filters.'}
@@ -508,15 +546,23 @@ export default function BillsList() {
                     onClick={() => navigate(`/sales/${bill.id}`, { state: { bill } })}
                     className="cursor-pointer transition hover:bg-surface/70"
                   >
-                    <td className="px-5 py-4 font-bold text-ink">{bill.billNo}</td>
+                    <td className="py-4 pl-5" onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        checked={selectedIds.includes(bill.id)}
+                        onChange={() => toggleSelectOne(bill.id)}
+                        aria-label={`Select bill ${bill.billNo}`}
+                        className="size-4 cursor-pointer accent-primary"
+                      />
+                    </td>
+
+                    <td className="px-4 py-4 font-bold text-ink">{bill.billNo}</td>
 
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
                         <span
                           className={`flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                            bill.isWalkIn
-                              ? 'bg-[#F5F4FA] text-muted'
-                              : 'bg-[#ECE9FF] text-primary'
+                            bill.isWalkIn ? 'bg-[#F5F4FA] text-muted' : 'bg-[#ECE9FF] text-primary'
                           }`}
                         >
                           {bill.isWalkIn ? (
@@ -561,9 +607,7 @@ export default function BillsList() {
 
                         <span
                           className={`font-extrabold ${
-                            bill.status === 'CANCELLED'
-                              ? 'text-muted line-through'
-                              : 'text-ink'
+                            bill.status === 'CANCELLED' ? 'text-muted line-through' : 'text-ink'
                           }`}
                         >
                           {CURRENCY.format(bill.amount)}

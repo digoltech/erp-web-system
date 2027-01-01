@@ -79,7 +79,12 @@ export default function EditBill({ bill, onClose, onSave }: EditBillProps) {
           },
         })
       } catch (err) {
-        if (err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 404) {
+        if (
+          err instanceof ApiError &&
+          err.status >= 400 &&
+          err.status < 500 &&
+          err.status !== 404
+        ) {
           setError(err.message)
           setSaving(false)
           return
@@ -134,7 +139,10 @@ export default function EditBill({ bill, onClose, onSave }: EditBillProps) {
           {/* Edit Form */}
           <form id="edit-bill-form" onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
             <div>
-              <label htmlFor="edit-bill-customer" className="block text-[13px] font-semibold text-body">
+              <label
+                htmlFor="edit-bill-customer"
+                className="block text-[13px] font-semibold text-body"
+              >
                 Customer
               </label>
               <div className="relative mt-1.5">
@@ -154,7 +162,10 @@ export default function EditBill({ bill, onClose, onSave }: EditBillProps) {
             </div>
 
             <div>
-              <label htmlFor="edit-bill-price" className="block text-[13px] font-semibold text-body">
+              <label
+                htmlFor="edit-bill-price"
+                className="block text-[13px] font-semibold text-body"
+              >
                 Sale price
               </label>
               <div className="relative mt-1.5">
@@ -202,7 +213,10 @@ export default function EditBill({ bill, onClose, onSave }: EditBillProps) {
             </div>
 
             <div>
-              <label htmlFor="edit-bill-reason" className="block text-[13px] font-semibold text-body">
+              <label
+                htmlFor="edit-bill-reason"
+                className="block text-[13px] font-semibold text-body"
+              >
                 Why are you changing it?
               </label>
               <textarea

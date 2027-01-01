@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import crypto from 'crypto';
+
 import {
   type NewPhone,
   type OldPhone,
@@ -52,7 +54,7 @@ const applyNewPhoneDiscount = async (
     unitPrice: number;
   },
 ): Promise<{ appliedDiscountId: number | null; totalPrice: number }> => {
-  let totalPrice = unitPrice * quantity;
+  const totalPrice = unitPrice * quantity;
   if (!discountId) {
     return { appliedDiscountId: null, totalPrice };
   }
@@ -1737,6 +1739,381 @@ export const getAllSales = async (req: Request, res: Response): Promise<void> =>
       limit: limitNumber,
       totalPages,
     });
+  } catch (error) {
+    res.status(500).json({ message: 'Internal server error', error: (error as Error).message });
+  }
+};
+
+export const BILL_SHARE_TTL_MS = 24 * 60 * 60 * 1000;
+
+function getBillShareSecret(): string {
+  return process.env.JWT_ACCESS_SECRET || process.env.JWT_SECRET || 'erp-sys-bill-share-secret';
+}
+
+function formatBillNo(saleId: number, createdAt: Date | string): string {
+  const date = new Date(createdAt);
+  const year = Number.isNaN(date.getTime()) ? new Date().getFullYear() : date.getFullYear();
+  return `BL-${year}-${String(saleId).padStart(4, '0')}`;
+}
+
+interface BillSnapshot {
+  billNo: string
+  customerName: string
+  customerPhone: string
+  itemName: string
+  amount: number
+  paymentMethod: string
+  soldBy: string
+  timeLabel: string
+}
+
+function signBillShareToken(
+  saleId?: number,
+  snapshot?: BillSnapshot,
+): { token: string; expiresAt: string } {
+  const exp = Date.now() + BILL_SHARE_TTL_MS;
+  const nonce = crypto.randomBytes(12).toString('hex');
+  const payload = Buffer.from(
+    JSON.stringify({ ...(saleId ? { saleId } : {}), ...(snapshot ? { snapshot } : {}), nonce, exp }),
+  ).toString('base64url');
+  const sig = crypto.createHmac('sha256', getBillShareSecret()).update(payload).digest('base64url');
+  return {
+    token: `${payload}.${sig}`,
+    expiresAt: new Date(exp).toISOString(),
+  };
+}
+
+function verifyBillShareToken(
+  token: string,
+): { saleId?: number; snapshot?: BillSnapshot } | null {
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  if (!payload || !sig) return null;
+
+  const expected = crypto
+    .createHmac('sha256', getBillShareSecret())
+    .update(payload)
+    .digest('base64url');
+  if (sig.length !== expected.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+
+  try {
+    const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as {
+      saleId?: number;
+      snapshot?: BillSnapshot;
+      exp?: number;
+    };
+    if ((!decoded.saleId && !decoded.snapshot) || !decoded.exp || Date.now() > decoded.exp) {
+      return null;
+    }
+    return { saleId: decoded.saleId, snapshot: decoded.snapshot };
+  } catch {
+    return null;
+  }
+}
+
+export const createSaleWhatsAppLink = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const saleId = Number(req.params.id);
+    const isValidInt32 = Number.isInteger(saleId) && saleId > 0 && saleId <= 2147483647;
+    const body = (req.body ?? {}) as Partial<BillSnapshot>;
+
+    const sale = isValidInt32
+      ? await prisma.sale.findUnique({
+          where: { id: saleId },
+          select: {
+            id: true,
+            totalPrice: true,
+            paymentMethod: true,
+            createdAt: true,
+            customer: { select: { name: true, phoneNumber: true } },
+            store: { select: { name: true } },
+          },
+        })
+      : null;
+
+    if (!sale && !body.billNo) {
+      res.status(404).json({ message: 'Sale not found' });
+      return;
+    }
+
+    const billNo = sale ? formatBillNo(sale.id, sale.createdAt) : String(body.billNo);
+    const snapshot: BillSnapshot | undefined = sale
+      ? undefined
+      : {
+          billNo,
+          customerName: String(body.customerName || 'Walk-in'),
+          customerPhone: String(body.customerPhone || ''),
+          itemName: String(body.itemName || 'Phone'),
+          amount: Number(body.amount || 0),
+          paymentMethod: String(body.paymentMethod || 'UPI'),
+          soldBy: String(body.soldBy || 'Staff'),
+          timeLabel: String(body.timeLabel || new Date().toLocaleDateString('en-IN')),
+        };
+
+    const { token, expiresAt } = signBillShareToken(sale?.id, snapshot);
+    const forwardedProto = req.headers['x-forwarded-proto'];
+    const forwardedHost = req.headers['x-forwarded-host'];
+    const proto = Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto || req.protocol;
+    const host = Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost || req.get('host');
+    const configuredBase = (process.env.PUBLIC_API_URL || process.env.APP_BASE_URL || '').replace(
+      /\/+$/,
+      '',
+    );
+    const baseUrl = configuredBase || `${proto}://${host}`;
+    const shareUrl = `${baseUrl}/api/v1/sales/share/${token}`;
+
+    const rawPhone = String(sale?.customer?.phoneNumber ?? body.customerPhone ?? '').replace(/\D/g, '');
+    const cleanPhone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+    const customerName = sale?.customer?.name ?? body.customerName ?? 'Customer';
+    const totalPrice = Number(sale?.totalPrice ?? body.amount ?? 0);
+    const paymentMethod = String(sale?.paymentMethod ?? body.paymentMethod ?? 'UPI');
+    const amountFormatted = new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    }).format(totalPrice);
+
+    const message = `Hi ${customerName}, thank you for shopping at ERP SYS!\nBill ${billNo} (${amountFormatted} via ${paymentMethod}).\n\nView & download your bill (valid for 24 hours):\n${shareUrl}`;
+    const whatsappUrl =
+      cleanPhone.length >= 10
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`
+        : `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+    res.status(200).json({
+      success: true,
+      data: {
+        billNo,
+        shareUrl,
+        whatsappUrl,
+        expiresAt,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Internal server error', error: (error as Error).message });
+  }
+};
+
+export const viewSharedBill = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const verified = verifyBillShareToken(req.params.token || '');
+    if (!verified) {
+      res
+        .status(410)
+        .type('html')
+        .send(
+          '<!doctype html><html><body style="font-family:system-ui,sans-serif;padding:40px;text-align:center;"><h2>Link expired</h2><p>This bill link is only valid for 24 hours.</p></body></html>',
+        );
+      return;
+    }
+
+    const sale = verified.saleId
+      ? await prisma.sale.findUnique({
+          where: { id: verified.saleId },
+          select: {
+            id: true,
+            totalPrice: true,
+            paymentMethod: true,
+            status: true,
+            quantity: true,
+            inventoryType: true,
+            createdAt: true,
+            customer: { select: { name: true, phoneNumber: true } },
+            employee: { select: { name: true } },
+            store: {
+              select: { name: true, address: true, city: true, state: true, phoneNumber: true },
+            },
+          },
+        })
+      : null;
+
+    const snap = verified.snapshot;
+    if (!sale && !snap) {
+      res.status(404).type('html').send('<p>Bill not found.</p>');
+      return;
+    }
+
+    const billNo = sale ? formatBillNo(sale.id, sale.createdAt) : (snap?.billNo ?? 'BL-0000');
+    const totalAmount = Number(sale ? sale.totalPrice : (snap?.amount ?? 0));
+    const beforeTax = Number((totalAmount / 1.18).toFixed(2));
+    const totalTax = Number((totalAmount - beforeTax).toFixed(2));
+    const cgst = Number((totalTax / 2).toFixed(2));
+    const sgst = Number((totalTax - cgst).toFixed(2));
+    const fmt = (n: number) =>
+      new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(n);
+    const dateText = sale
+      ? new Date(sale.createdAt).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      : (snap?.timeLabel ?? '');
+    const storeName = sale?.store?.name ?? 'Main Store';
+    const storeLocation =
+      [sale?.store?.address, sale?.store?.city, sale?.store?.state].filter(Boolean).join(', ') ||
+      'Kalawad Road, Rajkot, Gujarat';
+    const storePhone = sale?.store?.phoneNumber ?? '[STORE PHONE]';
+    const customerName = sale?.customer?.name ?? snap?.customerName ?? 'Walk-in';
+    const customerPhone = sale?.customer?.phoneNumber ?? snap?.customerPhone ?? 'No number';
+    const soldBy = sale?.employee?.name ?? snap?.soldBy ?? 'Staff';
+    const qty = sale?.quantity ?? 1;
+    const payMethod = sale?.paymentMethod ?? snap?.paymentMethod ?? 'UPI';
+    const itemLabel = sale
+      ? sale.inventoryType === 'OLD_PHONE'
+        ? 'Old Phone'
+        : sale.inventoryType === 'OTHER_INVENTORY'
+          ? 'Accessory'
+          : 'New Phone'
+      : (snap?.itemName ?? 'Phone');
+
+    res
+      .status(200)
+      .type('html')
+      .send(`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${billNo} · ERP SYS</title>
+<meta name="description" content="Tax invoice ${billNo} for ${customerName} · ${fmt(totalAmount)} (Valid for 24 hours)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ERP SYS">
+<meta property="og:title" content="${billNo} · ERP SYS Tax Invoice">
+<meta property="og:description" content="Bill for ${customerName} · ${itemLabel} · ${fmt(totalAmount)} (Valid for 24 hours)">
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #fafafd; color: #15131f; margin: 0; padding: 24px 16px; }
+  .toolbar { max-width: 780px; margin: 0 auto 16px; display: flex; justify-content: flex-end; gap: 8px; }
+  .btn { border: 1px solid #eceaf4; background: #fff; color: #15131f; border-radius: 999px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-primary { background: #5b4bff; color: #fff; border-color: #5b4bff; }
+  .sheet { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 36px; border: 1px solid #eceaf4; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; font-size: 12px; color: #6b6880; }
+  .grid3 strong { color: #15131f; display: block; margin-bottom: 4px; }
+  .meta-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 12px; }
+  th { background: #f7f6fb; color: #6b6880; text-align: left; padding: 10px 12px; }
+  td { padding: 14px 12px; border-bottom: 1px solid #eceaf4; }
+  .right { text-align: right; }
+  .center { text-align: center; }
+  .summary { max-width: 300px; margin: 20px 0 0 auto; font-size: 12px; }
+  .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; color: #6b6880; }
+  .summary-total { display: flex; justify-content: space-between; border-top: 1px solid #eceaf4; padding-top: 10px; font-weight: 800; font-size: 15px; color: #15131f; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid #eceaf4; display: flex; justify-content: space-between; align-items: flex-end; font-size: 11px; color: #6b6880; }
+  @media print { body { background: #fff; padding: 0; } .toolbar { display: none; } .sheet { border: none; padding: 0; } }
+  @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } .sheet { padding: 20px; } }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="downloadImage()">Download Image</button>
+    <button class="btn btn-primary" onclick="downloadPdf()">Download PDF</button>
+  </div>
+  <article class="sheet">
+    <div class="top">
+      <div><div style="font-size:22px;font-weight:900;">ERP SYS</div></div>
+      <div class="right"><div style="font-size:22px;font-weight:800;">Tax invoice</div></div>
+    </div>
+    <div class="grid3">
+      <div><strong>${storeName}</strong><div>${storeLocation}</div><div>Phone ${storePhone}</div></div>
+      <div><strong>Bill to</strong><div>${customerName}</div><div>${customerPhone}</div></div>
+      <div>
+        <div class="meta-row"><span>Bill no.</span><strong style="margin:0;">${billNo}</strong></div>
+        <div class="meta-row"><span>Date</span><strong style="margin:0;">${dateText}</strong></div>
+        <div class="meta-row"><span>Sold by</span><strong style="margin:0;">${soldBy}</strong></div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Item</th><th class="center">HSN</th><th class="center">Qty</th><th class="right">Rate</th><th class="right">Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>${itemLabel}</strong></td>
+          <td class="center">[HSN]</td>
+          <td class="center">${qty}</td>
+          <td class="right">${fmt(totalAmount)}</td>
+          <td class="right"><strong>${fmt(totalAmount)}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="summary">
+      <div class="summary-row"><span>Amount before tax</span><strong>${fmt(beforeTax)}</strong></div>
+      <div class="summary-row"><span>CGST 9%</span><strong>${fmt(cgst)}</strong></div>
+      <div class="summary-row"><span>SGST 9%</span><strong>${fmt(sgst)}</strong></div>
+      <div class="summary-total"><span>Total paid by ${payMethod}</span><span>${fmt(totalAmount)}</span></div>
+    </div>
+    <footer>
+      <div>Warranty: 1 year company + 6 months shop. (Link valid for 24 hours)</div>
+      <div style="text-align:center;"><div style="width:140px;height:28px;border-bottom:1px solid #bbb;margin-bottom:6px;"></div><div>For ERP SYS</div></div>
+    </footer>
+  </article>
+  <script>
+    function downloadImage() {
+      var c = document.createElement('canvas'); c.width = 1120; c.height = 760;
+      var ctx = c.getContext('2d'); ctx.scale(2, 2);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 560, 380);
+      ctx.strokeStyle = '#eceaf4'; ctx.strokeRect(16, 16, 528, 348);
+      ctx.fillStyle = '#15131f'; ctx.font = '800 20px system-ui, sans-serif'; ctx.fillText('ERP SYS · Tax invoice', 32, 50);
+      ctx.font = '600 13px system-ui, sans-serif';
+      ctx.fillText('Bill no: ${billNo}', 32, 92);
+      ctx.fillText('Customer: ${customerName} (${customerPhone})', 32, 122);
+      ctx.fillText('Item: ${itemLabel} (Qty ${qty})', 32, 152);
+      ctx.fillText('Total (${payMethod}): ${fmt(totalAmount)}', 32, 182);
+      ctx.fillText('Date: ${dateText} · Sold by: ${soldBy}', 32, 212);
+      ctx.fillStyle = '#6b6880'; ctx.fillText('For ERP SYS', 450, 338);
+      var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = '${billNo}.png'; a.click();
+    }
+    function downloadPdf() {
+      function esc(s) { return String(s).replace(/[^\\x20-\\x7E]/g, ' ').replace(/\\\\/g, '\\\\\\\\').replace(/\\(/g, '\\\\(').replace(/\\)/g, '\\\\)'); }
+      function txt(ops, t, x, y, f, sz) { ops.push('BT /' + f + ' ' + sz + ' Tf 0.08 0.07 0.12 rg 1 0 0 1 ' + x + ' ' + y + ' Tm (' + esc(t) + ') Tj ET'); }
+      var ops = [];
+      txt(ops, 'ERP SYS', 48, 770, 'F2', 20);
+      txt(ops, 'Tax invoice', 450, 772, 'F2', 18);
+      ops.push('0.92 0.91 0.96 RG 1 w 48 750 m 547 750 l S');
+      txt(ops, '${storeName}', 48, 725, 'F2', 10);
+      txt(ops, '${storeLocation}', 48, 710, 'F1', 9.5);
+      txt(ops, 'Phone ${storePhone}', 48, 696, 'F1', 9.5);
+      txt(ops, 'Bill to: ${customerName} (${customerPhone})', 235, 725, 'F1', 9.5);
+      txt(ops, 'Bill no: ${billNo}', 405, 725, 'F2', 9.5);
+      txt(ops, 'Date: ${dateText}', 405, 710, 'F1', 9.5);
+      txt(ops, 'Sold by: ${soldBy}', 405, 695, 'F1', 9.5);
+      ops.push('0.97 0.96 0.98 rg 48 636 499 24 re f');
+      txt(ops, 'Item: ${itemLabel}   Qty: ${qty}   Amount: Rs. ${totalAmount.toFixed(2)}', 58, 644, 'F2', 10);
+      txt(ops, 'Amount before tax: Rs. ${beforeTax.toFixed(2)}', 320, 590, 'F1', 9.5);
+      txt(ops, 'CGST 9%: Rs. ${cgst.toFixed(2)}', 320, 572, 'F1', 9.5);
+      txt(ops, 'SGST 9%: Rs. ${sgst.toFixed(2)}', 320, 554, 'F1', 9.5);
+      txt(ops, 'Total paid (${payMethod}): Rs. ${totalAmount.toFixed(2)}', 320, 530, 'F2', 11);
+      txt(ops, 'Warranty: 1 year company + 6 months shop.', 48, 98, 'F1', 9);
+      txt(ops, 'For ERP SYS', 465, 80, 'F2', 9.5);
+      var stream = ops.join('\\n');
+      var objs = [
+        '1 0 obj\\n<< /Type /Catalog /Pages 2 0 R >>\\nendobj\\n',
+        '2 0 obj\\n<< /Type /Pages /Kids [5 0 R] /Count 1 >>\\nendobj\\n',
+        '3 0 obj\\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\\nendobj\\n',
+        '4 0 obj\\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\\nendobj\\n',
+        '5 0 obj\\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>\\nendobj\\n',
+        '6 0 obj\\n<< /Length ' + stream.length + ' >>\\nstream\\n' + stream + '\\nendstream\\nendobj\\n'
+      ];
+      var pdf = '%PDF-1.4\\n', off = [0];
+      for (var i = 0; i < objs.length; i++) { off.push(pdf.length); pdf += objs[i]; }
+      var xref = pdf.length;
+      pdf += 'xref\\n0 7\\n0000000000 65535 f \\n';
+      for (var j = 1; j < off.length; j++) { pdf += String(off[j]).padStart(10, '0') + ' 00000 n \\n'; }
+      pdf += 'trailer\\n<< /Size 7 /Root 1 0 R >>\\nstartxref\\n' + xref + '\\n%%EOF';
+      var blob = new Blob([pdf], { type: 'application/pdf' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = '${billNo}.pdf'; a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>`);
   } catch (error) {
     res.status(500).json({ message: 'Internal server error', error: (error as Error).message });
   }

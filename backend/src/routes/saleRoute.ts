@@ -16,6 +16,8 @@ import {
   bulkAddOtherInventorySales,
   getOtherInventorySales,
   exportSales,
+  createSaleWhatsAppLink,
+  viewSharedBill,
 } from '../controllers/saleController';
 import { authenticate, authorize } from '../middlewares/auth';
 import { validateRequest } from '../middlewares/validateRequest';
@@ -31,6 +33,9 @@ import {
 } from '../schemas/saleSchema';
 
 const router = express.Router();
+
+// Public 24-hour shared bill receipt link
+router.get('/share/:token', viewSharedBill);
 
 router.use(authenticate);
 
@@ -114,9 +119,16 @@ router.patch(
   updateSale
 );
 
+router.post(
+  '/:id/whatsapp-link',
+  authorize(['ADMIN', 'EMPLOYEE', 'STORE_MANAGER']),
+  validateRequest({ params: saleParamsSchema }),
+  createSaleWhatsAppLink
+);
+
 router.delete(
   '/:id',
-  authorize(['ADMIN', 'EMPLOYEE', 'STORE_MANAGER']),
+  authorize(['ADMIN', 'STORE_MANAGER']),
   validateRequest({ params: saleParamsSchema }),
   deleteSale
 );

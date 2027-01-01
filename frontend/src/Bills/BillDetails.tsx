@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import {
   ChevronRight,
+  Download,
   Info,
-  MessageCircle,
   Pencil,
   Printer,
   Smartphone,
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 
 import EditBill from '@/Bills/EditBill'
+import { downloadBillPdf } from '@/Bills/PrintableBill'
 import { api } from '@/lib/api'
 
 type PaymentMethod = 'CASH' | 'UPI' | 'CARD'
@@ -87,10 +88,7 @@ function readLocalBillById(idParam: string | undefined): BillDetailData | null {
   }
 }
 
-function updateLocalBill(
-  id: number,
-  patch: Partial<BillDetailData>,
-) {
+function updateLocalBill(id: number, patch: Partial<BillDetailData>) {
   try {
     const raw = window.localStorage.getItem('talktime.createdBills')
     if (!raw) return
@@ -135,6 +133,30 @@ function statusMeta(status: BillStatus) {
   }
 }
 
+function readUserRole(): string | null {
+  try {
+    const raw =
+      window.localStorage.getItem('talktime.user') ?? window.sessionStorage.getItem('talktime.user')
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as { role?: unknown }
+    return typeof parsed?.role === 'string' ? parsed.role : null
+  } catch {
+    return null
+  }
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
+      <circle cx="12" cy="12" r="11" fill="#25D366" />
+      <path
+        fill="#fff"
+        d="M16.8 14.3c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3Z"
+      />
+    </svg>
+  )
+}
+
 export default function BillDetails() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
@@ -147,6 +169,10 @@ export default function BillDetails() {
   const [notice, setNotice] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [editReason, setEditReason] = useState<string | null>(null)
+  const [showCancelModal, setShowCancelModal] = useState(false)
+  const [cancelling, setCancelling] = useState(false)
+  const userRole = readUserRole()
+  const canCancelBill = userRole === 'ADMIN' || userRole === 'STORE_MANAGER'
 
   useEffect(() => {
     if (bill || !id) return
@@ -161,7 +187,7 @@ export default function BillDetails() {
         if (!sale) return
         setBill({
           id: sale.id,
-          billNo: `#TT-2412-${String(sale.id).padStart(4, '0')}`,
+          billNo: `BL-${new Date(sale.createdAt).getFullYear()}-${String(sale.id).padStart(4, '0')}`,
           customerName: sale.customer?.name ?? 'Walk-in',
           customerPhone: sale.customer?.phoneNumber ?? 'No number',
           isWalkIn: !sale.customer?.name,
@@ -211,19 +237,52 @@ export default function BillDetails() {
   const itemPrice = bill.amount + discountAmount
   const badge = statusMeta(bill.status)
 
-  const handleWhatsApp = () => {
+  const handleWhatsApp = async () => {
+    const token = readToken()
+    if (token) {
+      try {
+        const res = await api<{ data?: { whatsappUrl?: string } }>(
+          `/sales/${bill.id}/whatsapp-link`,
+          {
+            method: 'POST',
+            token,
+            body: {
+              billNo: bill.billNo,
+              customerName: bill.customerName,
+              customerPhone: bill.customerPhone,
+              itemName: bill.itemName,
+              amount: bill.amount,
+              paymentMethod: bill.paymentMethod,
+              soldBy: bill.soldBy,
+              timeLabel: bill.timeLabel,
+            },
+          },
+        )
+        if (res.data?.whatsappUrl) {
+          window.open(res.data.whatsappUrl, '_blank', 'noopener,noreferrer')
+          setNotice('24-hour WhatsApp bill link opened.')
+          return
+        }
+      } catch {
+        // Fallback to direct WhatsApp link below
+      }
+    }
+
     const cleanPhone = bill.customerPhone.replace(/\D/g, '')
     const text = encodeURIComponent(
-      `Hi ${bill.customerName}, your bill ${bill.billNo} for ${bill.itemName} (${CURRENCY.format(bill.amount)} via ${paymentLabel(bill.paymentMethod)}) from Talk Time Mobile.`,
+      `Hi ${bill.customerName}, your bill ${bill.billNo} for ${bill.itemName} (${CURRENCY.format(bill.amount)} via ${paymentLabel(bill.paymentMethod)}) from ERP SYS.`,
     )
-    if (cleanPhone.length >= 10) {
-      window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank', 'noopener,noreferrer')
-    }
+    const waUrl =
+      cleanPhone.length >= 10
+        ? `https://wa.me/${cleanPhone}?text=${text}`
+        : `https://wa.me/?text=${text}`
+    window.open(waUrl, '_blank', 'noopener,noreferrer')
     setNotice('Bill shared on WhatsApp.')
   }
 
-  const handleCancelBill = async () => {
-    if (bill.status === 'CANCELLED') return
+  const handleConfirmCancelBill = async () => {
+    if (bill.status === 'CANCELLED' || !canCancelBill || cancelling) return
+    setCancelling(true)
     const nextBill: BillDetailData = { ...bill, status: 'CANCELLED' }
     setBill(nextBill)
     updateLocalBill(bill.id, { status: 'CANCELLED' })
@@ -235,6 +294,12 @@ export default function BillDetails() {
         // Local status already updated
       })
     }
+    setCancelling(false)
+    setShowCancelModal(false)
+  }
+
+  const handleDownloadBill = () => {
+    downloadBillPdf(bill)
   }
 
   return (
@@ -242,7 +307,10 @@ export default function BillDetails() {
       {/* Breadcrumb & Header */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-muted">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs font-medium text-muted"
+          >
             <Link to="/sales" className="hover:text-ink">
               Bills
             </Link>
@@ -259,9 +327,7 @@ export default function BillDetails() {
             </span>
           </div>
 
-          <p className="mt-0.5 text-sm text-muted">
-            {bill.timeLabel} · Main Store
-          </p>
+          <p className="mt-0.5 text-sm text-muted">{bill.timeLabel} · Main Store</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -270,7 +336,7 @@ export default function BillDetails() {
             onClick={handleWhatsApp}
             className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-ink shadow-sm ring-1 ring-line transition hover:bg-[#f8f8fb]"
           >
-            <MessageCircle size={15} aria-hidden="true" />
+            <WhatsAppIcon />
             WhatsApp
           </button>
 
@@ -285,6 +351,15 @@ export default function BillDetails() {
 
           <button
             type="button"
+            onClick={handleDownloadBill}
+            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-ink shadow-sm ring-1 ring-line transition hover:bg-surface"
+          >
+            <Download size={15} aria-hidden="true" />
+            Download
+          </button>
+
+          <button
+            type="button"
             onClick={() => setEditing(true)}
             className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-ink shadow-sm ring-1 ring-line transition hover:bg-[#f8f8fb]"
           >
@@ -292,17 +367,56 @@ export default function BillDetails() {
             Edit
           </button>
 
-          <button
-            type="button"
-            disabled={bill.status === 'CANCELLED'}
-            onClick={handleCancelBill}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-danger-soft px-4 text-xs font-bold text-danger transition hover:opacity-90 disabled:opacity-50"
-          >
-            <X size={15} aria-hidden="true" />
-            {bill.status === 'CANCELLED' ? 'Cancelled' : 'Cancel bill'}
-          </button>
+          {canCancelBill && (
+            <button
+              type="button"
+              disabled={bill.status === 'CANCELLED'}
+              onClick={() => setShowCancelModal(true)}
+              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-danger-soft px-4 text-xs font-bold text-danger transition hover:opacity-90 disabled:opacity-50"
+            >
+              <X size={15} aria-hidden="true" />
+              {bill.status === 'CANCELLED' ? 'Cancelled' : 'Cancel bill'}
+            </button>
+          )}
         </div>
       </header>
+
+      {showCancelModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cancel-bill-title"
+        >
+          <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-line">
+            <h2 id="cancel-bill-title" className="text-lg font-extrabold text-ink">
+              Cancel bill?
+            </h2>
+            <p className="mt-2 text-sm text-muted">
+              Are you sure you want to cancel bill{' '}
+              <strong className="text-ink">{bill.billNo}</strong>? This will mark the bill as
+              cancelled and restore stock.
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowCancelModal(false)}
+                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-white px-4 text-xs font-bold text-ink ring-1 ring-line hover:bg-surface"
+              >
+                Keep bill
+              </button>
+              <button
+                type="button"
+                disabled={cancelling}
+                onClick={handleConfirmCancelBill}
+                className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-danger px-4 text-xs font-bold text-white transition hover:opacity-90 disabled:opacity-60"
+              >
+                {cancelling ? 'Cancelling…' : 'Yes, cancel bill'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {notice ? (
         <div className="rounded-xl bg-[#F4F2FF] px-4 py-2.5 text-sm font-semibold text-primary">
@@ -421,9 +535,7 @@ export default function BillDetails() {
                   <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-primary" />
                   <div>
                     <p className="text-sm font-bold text-ink">Bill edited</p>
-                    <p className="text-xs text-muted">
-                      {editReason || 'Updated bill details'}
-                    </p>
+                    <p className="text-xs text-muted">{editReason || 'Updated bill details'}</p>
                   </div>
                 </li>
               ) : null}
@@ -509,7 +621,7 @@ export default function BillDetails() {
           {/* Info Note */}
           <div className="flex items-start gap-2.5 rounded-2xl bg-[#F3F2F8] p-4 text-xs leading-relaxed text-muted">
             <Info size={15} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
-            <p>Only the owner can delete a bill for ever. Others can cancel it.</p>
+            <p>Only the owner can delete a bill forever. Owner and manager can cancel a bill.</p>
           </div>
         </aside>
       </div>
